@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat do Pedido — Dayst Community</title>
+  <link rel="icon" href="img/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #141218;
+      --card: #1F1B26;
+      --purple: #482D6A;
+      --cyan: #86F8FC;
+      --green: #34D399;
+      --yellow: #FACC15;
+      --orange: #FB923C;
+      --muted: #B6AEC4;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(900px 420px at 15% -10%, rgba(72, 45, 106, 0.42), transparent 65%),
+        radial-gradient(700px 360px at 90% 0%, rgba(134, 248, 252, 0.10), transparent 65%),
+        var(--bg);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(20, 18, 24, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      width: min(1100px, 94vw);
+      margin: 0 auto;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 999px; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 9px 14px;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--cyan);
+      color: #141218;
+      text-decoration: none;
+    }
+    button:hover, .btn:hover { filter: brightness(1.06); text-decoration: none; }
+    .btn.alt, button.alt {
+      background: var(--purple);
+      color: #fff;
+      border: 1px solid rgba(134, 248, 252, 0.28);
+    }
+    .btn.ghost, button.ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border-strong);
+    }
+    .btn.ghost:hover, button.ghost:hover { color: #fff; border-color: var(--cyan); }
+    .btn-green {
+      background: #10B981;
+      color: #052E16;
+      border: 1px solid #34D399;
+    }
+    main {
+      width: min(960px, 94vw);
+      margin: 26px auto 48px;
+      flex: 1;
+    }
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(134, 248, 252, 0.1);
+      border: 1px solid rgba(134, 248, 252, 0.35);
+      color: var(--cyan);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .header-card h1 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+    }
+    .sub { font-size: 0.85rem; color: var(--muted); }
+    .status-tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .st-wait { background: rgba(250, 204, 21, 0.14); color: var(--yellow); border: 1px solid rgba(250, 204, 21, 0.35); }
+    .st-ok { background: rgba(52, 211, 153, 0.14); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .st-cancel { background: rgba(251, 146, 60, 0.14); color: var(--orange); border: 1px solid rgba(251, 146, 60, 0.35); }
+    .chat-box {
+      background: #14111A;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-messages {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 300px;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.91rem;
+      line-height: 1.45;
+      border: 1px solid var(--border);
+      word-break: break-word;
+      white-space: pre-line;
+    }
+    .msg.me {
+      align-self: flex-end;
+      background: rgba(72, 45, 106, 0.55);
+      border-color: rgba(134, 248, 252, 0.35);
+    }
+    .msg.other {
+      align-self: flex-start;
+      background: #1E1A26;
+      color: #EAE5F2;
+    }
+    .msg.system {
+      align-self: center;
+      max-width: 96%;
+      background: rgba(134, 248, 252, 0.06);
+      border-color: rgba(134, 248, 252, 0.22);
+      color: #CFFAFE;
+      font-size: 0.83rem;
+      text-align: center;
+    }
+    .msg-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .admin-pill {
+      background: rgba(134, 248, 252, 0.16);
+      color: var(--cyan);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.68rem;
+    }
+    .key-bubble {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0F0C14;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .key-bubble code {
+      color: #6EE7B7;
+      font-size: 0.85rem;
+      word-break: break-all;
+    }
+    .composer {
+      display: flex;
+      gap: 10px;
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+    .composer input, .admin-panel input {
+      flex: 1;
+      min-width: 0;
+      background: #120F17;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .composer input:focus, .admin-panel input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+    .admin-panel {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid rgba(134, 248, 252, 0.35);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .empty {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 24px;
+      text-align: center;
+    }
+    @media (max-width: 560px) {
+      .msg { max-width: 92%; }
+      .composer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html#inicio">
+        <img src="img/logo.webp" alt="Dayst Community">
+        <span>Dayst Community</span>
+      </a>
+      <div class="row">
+        <span class="demo-pill">Modo DEMO local</span>
+        <a class="btn ghost" id="back-link" href="index.html#painel">← Voltar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="root"></main>
+
+  <script>
+    const root = document.getElementById('root');
+    const backLink = document.getElementById('back-link');
+    const params = new URLSearchParams(location.search);
+    const brl = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const esc = s => String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    function readJson(key, fallback) {
+      try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v ?? fallback; } catch (e) { return fallback; }
+    }
+
+    function getState() {
+      const user = readJson('dayst_user', null);
+      const sales = readJson('dayst_admin_sales', []);
+      const chats = readJson('dayst_chats', {});
+      const oidParam = params.get('pedido') || '';
+      const order = sales.find(s => s.orderId === oidParam) || (oidParam ? null : sales[0]) || null;
+      return { user, sales, chats, oidParam, order };
+    }
+
+    function saveSales(sales) {
+      try { localStorage.setItem('dayst_admin_sales', JSON.stringify(sales)); } catch (e) {}
+    }
+    function saveChats(chats) {
+      try { localStorage.setItem('dayst_chats', JSON.stringify(chats)); } catch (e) {}
+    }
+    function ensureChat(chats, orderId) {
+      if (!chats[orderId]) {
+        chats[orderId] = [{
+          from: 'system',
+          author: 'Sistema Demo',
+          text: `Chat do pedido #${orderId} iniciado. Assim que o pagamento for confirmado, o Admin envia a chave manualmente por aqui.`,
+          time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+        }];
+        saveChats(chats);
+      }
+      return chats[orderId];
+    }
+
+    function simulatePay(orderId) {
+      const { sales, chats } = getState();
+      const s = sales.find(x => x.orderId === orderId);
+      if (!s) return;
+      s.status = 'Pago';
+      saveSales(sales);
+      ensureChat(chats, orderId).push({
+        from: 'system',
+        author: 'Sistema Demo',
+        text: 'Pagamento confirmado (simulação DEMO)! Agora o Admin pode liberar sua chave manualmente neste chat.',
+        time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      });
+      saveChats(chats);
+      render();
+    }
+
+    function setStatus(orderId, newStatus) {
+      const { sales, chats } = getState();
+      const s = sales.find(x => x.orderId === orderId);
+      if (!s) return;
+      s.status = newStatus;
+      saveSales(sales);
+      ensureChat(chats, orderId).push({
+        from: 'system',
+        author: 'Sistema Demo',
+        text: `Status atualizado para: ${newStatus}.`,
+        time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      });
+      saveChats(chats);
+      render();
+    }
+
+    function sendMessage(ev, orderId) {
+      ev.preventDefault();
+      const inp = document.getElementById('chat-input');
+      const txt = (inp?.value || '').trim();
+      if (!txt) return;
+      const { user, chats } = getState();
+      const isAdm = user && user.role === 'admin';
+      ensureChat(chats, orderId).push({
+        from: isAdm ? 'admin' : 'user',
+        author: isAdm ? 'Admin • Dayst' : (user?.name || 'Cliente'),
+        text: txt,
+        time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      });
+      saveChats(chats);
+      inp.value = '';
+      render();
+      const box = document.getElementById('chat-messages');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    function generateKey(orderId) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const seg = n => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+      const inp = document.getElementById('adm-key-input');
+      if (inp) inp.value = `DAYST-${orderId.replace('DAYST-', '')}-${seg(4)}-${seg(4)}-DEMO`;
+    }
+
+    function sendKey(orderId) {
+      const inp = document.getElementById('adm-key-input');
+      const keyVal = (inp?.value || '').trim();
+      if (!keyVal) return;
+      const { sales, chats } = getState();
+      const s = sales.find(x => x.orderId === orderId);
+      if (s) {
+        s.deliveredKey = keyVal;
+        s.status = 'Pago';
+        s.deliveredAt = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        saveSales(sales);
+      }
+      ensureChat(chats, orderId).push({
+        from: 'admin',
+        author: 'Admin • Dayst',
+        text: 'Sua chave foi liberada manualmente! Ela também já ficou salva em Meu perfil → Compras.',
+        key: keyVal,
+        time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      });
+      saveChats(chats);
+      render();
+      const box = document.getElementById('chat-messages');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    function copyText(val, btn) {
+      navigator.clipboard?.writeText(val);
+      const old = btn.textContent;
+      btn.textContent = 'Copiada ✓';
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    }
+
+    function render() {
+      const { user, chats, oidParam, order } = getState();
+      const isAdm = user && user.role === 'admin';
+      backLink.href = isAdm ? 'index.html#admin' : 'index.html#painel';
+      backLink.textContent = isAdm ? '← Voltar ao Admin' : '← Meu perfil';
+
+      if (!order) {
+        root.innerHTML = `
+          <div class="empty">
+            <h2 style="margin-top:0">${oidParam ? 'Pedido #' + esc(oidParam) + ' não encontrado' : 'Nenhum pedido aberto ainda'}</h2>
+            <p class="sub" style="margin-bottom:18px">Finalize um pedido no carrinho para abrir o chat diretamente por aqui.</p>
+            <a class="btn" href="index.html#produtos">Voltar ao catálogo</a>
+          </div>
+        `;
+        return;
+      }
+
+      const msgs = ensureChat(chats, order.orderId);
+      const stCls = order.status === 'Pago' ? 'st-ok' : (order.status === 'Cancelado' ? 'st-cancel' : 'st-wait');
+
+      root.innerHTML = `
+        <div class="header-card">
+          <div>
+            <h1>Chat do Pedido <code>#${esc(order.orderId)}</code></h1>
+            <div class="sub">${esc(order.prod)} • ${brl(order.val)} • ${esc(order.method)} • Cliente: <strong>${esc(order.buyerName || 'Visitante')}</strong></div>
+          </div>
+          <div class="row">
+            <span class="status-tag ${stCls}">${esc(order.status || 'Aguardando')}</span>
+            ${!isAdm && order.status === 'Aguardando' ? `<button type="button" class="btn-green" onclick="simulatePay('${esc(order.orderId)}')">✓ Simular pagamento</button>` : ''}
+          </div>
+        </div>
+
+        <div class="chat-box">
+          <div class="chat-messages" id="chat-messages">
+            ${msgs.map(m => {
+              const cls = m.from === 'system' ? 'system' : ((isAdm && m.from === 'admin') || (!isAdm && m.from === 'user') ? 'me' : 'other');
+              return `
+                <div class="msg ${cls}">
+                  ${m.from !== 'system' ? `
+                    <div class="msg-meta">
+                      ${m.from === 'admin' ? '<span class="admin-pill">Admin • Dayst</span>' : `<strong>${esc(m.author)}</strong>`}
+                      <span>${esc(m.time || '')}</span>
+                    </div>
+                  ` : ''}
+                  <div>${esc(m.text)}</div>
+                  ${m.key ? `
+                    <div class="key-bubble">
+                      <code>${esc(m.key)}</code>
+                      <button type="button" class="alt" style="padding:5px 10px;font-size:0.76rem" onclick="copyText('${esc(m.key)}', this)">Copiar</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <form class="composer" onsubmit="sendMessage(event, '${esc(order.orderId)}')">
+            <input id="chat-input" placeholder="${isAdm ? 'Responder cliente...' : 'Escreva sua mensagem para o Admin...'}" autocomplete="off">
+            <button type="submit">Enviar</button>
+          </form>
+        </div>
+
+        ${isAdm ? `
+          <div class="admin-panel">
+            <div class="row" style="justify-content:space-between">
+              <strong style="color:var(--cyan);font-size:0.95rem">Entrega manual da chave (Admin)</strong>
+              <div class="row">
+                <button type="button" class="ghost" style="padding:6px 10px;font-size:0.8rem" onclick="generateKey('${esc(order.orderId)}')">Gerar key demo</button>
+                ${order.status !== 'Pago' ? `<button type="button" class="btn-green" style="padding:6px 10px;font-size:0.8rem" onclick="setStatus('${esc(order.orderId)}','Pago')">Marcar Pago</button>` : ''}
+                ${order.status !== 'Cancelado' ? `<button type="button" class="ghost" style="padding:6px 10px;font-size:0.8rem" onclick="setStatus('${esc(order.orderId)}','Cancelado')">Cancelar</button>` : ''}
+              </div>
+            </div>
+            <div class="row">
+              <input id="adm-key-input" placeholder="Cole a chave ou clique em Gerar key demo" value="${esc(order.deliveredKey || '')}">
+              <button type="button" class="btn-green" onclick="sendKey('${esc(order.orderId)}')">Liberar chave no chat</button>
+            </div>
+            <div class="sub">Ao liberar, a chave aparece aqui no chat e salva automaticamente em <strong>Meu perfil → Compras</strong> do cliente.</div>
+          </div>
+        ` : `
+          <div class="sub" style="margin-top:12px;text-align:center">
+            Para testar o envio manual da chave, entre como <strong>Admin / admin</strong> na loja e abra este pedido em <strong>Vendas → Chat</strong>.
+          </div>
+        `}
+      `;
+
+      const box = document.getElementById('chat-messages');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    window.addEventListener('storage', render);
+    render();
+  </script>
+</body>
+</html>

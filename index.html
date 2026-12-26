@@ -1,0 +1,2945 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dayst Community — Loja Digital</title>
+  <link rel="icon" href="img/logo.webp">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @font-face { font-family: "Hey Comic"; src: url("HeyComic.ttf"); font-display: swap; }
+    @font-face { font-family: "Fredoka"; src: url("Fredoka.ttf"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Amsterdam"; src: url("Amsterdam.ttf"); font-display: swap; }
+
+    :root {
+      --purple: #482D6A;
+      --purple-light: #654092;
+      --purple-soft: rgba(72, 45, 106, 0.35);
+      --cyan: #86F8FC;
+      --cyan-dim: rgba(134, 248, 252, 0.14);
+      --bg: #141218;
+      --bg-alt: #1E1E1E;
+      --card: #1F1B26;
+      --card-hover: #272132;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(134, 248, 252, 0.28);
+      --text: #FFFFFF;
+      --muted: #B6AEC4;
+      --green: #34D399;
+      --yellow: #FBBF24;
+      --orange: #FB923C;
+      --gray: #9CA3AF;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --container: min(1440px, 94vw);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font: 15px/1.55 Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 900px 520px at 12% -6%, rgba(72, 45, 106, 0.42), transparent 65%),
+        radial-gradient(ellipse 700px 420px at 90% 8%, rgba(134, 248, 252, 0.08), transparent 60%);
+      background-attachment: fixed;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: "Hey Comic", Fredoka, sans-serif;
+      line-height: 1.18;
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* ===== NAVBAR ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(20, 18, 24, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      width: var(--container);
+      margin: 0 auto;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px 20px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-family: "Hey Comic", Fredoka, sans-serif;
+      font-size: 1.35rem;
+      margin-right: auto;
+      white-space: nowrap;
+    }
+    .logo:hover { text-decoration: none; }
+    .logo img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: var(--purple);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.94rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: background 0.18s, color 0.18s;
+      text-decoration: none;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-cart {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--cyan);
+      color: #131118 !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none !important;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .nav-cart:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(134, 248, 252, 0.25);
+    }
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #131118;
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* ===== LAYOUT ===== */
+    main {
+      width: var(--container);
+      margin: 0 auto;
+      padding: 28px 0 64px;
+      min-height: 72vh;
+    }
+
+    /* ===== BUTTONS & INPUTS ===== */
+    button, .btn, input, select {
+      font: inherit;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #17141C;
+      color: #fff;
+      max-width: 100%;
+    }
+    input, select {
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus { border-color: var(--cyan); }
+
+    button, .btn {
+      cursor: pointer;
+      padding: 10px 18px;
+      border: 0;
+      font-weight: 700;
+      font-size: 0.94rem;
+      background: var(--cyan);
+      color: #131118;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none !important;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s, opacity 0.15s;
+    }
+    button:hover:not(:disabled), .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(134, 248, 252, 0.22);
+    }
+    button:disabled { opacity: 0.38; cursor: not-allowed; }
+    .alt {
+      background: var(--purple);
+      color: #fff;
+      border: 1px solid rgba(134, 248, 252, 0.16);
+    }
+    .alt:hover:not(:disabled) {
+      background: var(--purple-light);
+      box-shadow: 0 8px 22px rgba(72, 45, 106, 0.45);
+    }
+    .ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border: 1px solid var(--border);
+    }
+    .ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* ===== HERO ===== */
+    .hero-band {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 28px 36px;
+      margin-bottom: 32px;
+      border: 1px solid rgba(134, 248, 252, 0.18);
+      background:
+        linear-gradient(125deg, rgba(72, 45, 106, 0.88) 0%, rgba(34, 26, 48, 0.94) 55%, rgba(20, 18, 24, 0.96) 100%),
+        url("img/banner.webp") center/cover no-repeat;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(134, 248, 252, 0.12);
+      border: 1px solid rgba(134, 248, 252, 0.3);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero-band h1 {
+      font-size: clamp(2rem, 3.6vw, 3.2rem);
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .seu {
+      font-family: Amsterdam, "Dancing Script", cursive;
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 1.12em;
+    }
+    .hero-sub {
+      color: #E3DCEB;
+      font-size: 1.02rem;
+      max-width: 580px;
+      margin: 0 0 20px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .hero-stats strong { color: #fff; font-weight: 700; }
+    .hero-mascot {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-mascot img {
+      max-height: 250px;
+      width: auto;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.45));
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 34px 0 18px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-head h2::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      background: url(img/estrela.webp) center/contain no-repeat;
+      flex-shrink: 0;
+    }
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* ===== GAME CARDS (4x2 balanced on wide screens) ===== */
+    .games-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .game-card {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: linear-gradient(155deg, rgba(72, 45, 106, 0.45), rgba(31, 27, 38, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+    .game-card:hover,
+    .game-card.active {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      box-shadow: 0 10px 26px rgba(134, 248, 252, 0.14);
+    }
+    .game-card.active {
+      background: linear-gradient(155deg, rgba(72, 45, 106, 0.85), rgba(34, 29, 44, 0.98));
+    }
+    .game-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .game-name {
+      font-family: "Hey Comic", Fredoka, sans-serif;
+      font-size: 1.15rem;
+      color: #fff;
+      margin-top: 2px;
+    }
+    .game-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* ===== FILTER CHIPS ===== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover { color: #fff; border-color: rgba(134, 248, 252, 0.35); box-shadow: none; }
+    .chip.active {
+      background: var(--cyan);
+      color: #131118;
+      border-color: var(--cyan);
+    }
+
+    /* ===== PRODUCT GRID & CARDS ===== */
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.16s, border-color 0.16s, background 0.16s, box-shadow 0.16s;
+    }
+    .card:hover {
+      background: var(--card-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-body { flex: 1; }
+    .card-title {
+      font-family: "Hey Comic", Fredoka, sans-serif;
+      font-size: 1.28rem;
+      color: #fff;
+      margin: 4px 0 4px;
+    }
+    .card-game {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .card-price-block {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price-label { font-size: 0.8rem; color: var(--muted); }
+    .price-value {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: -0.02em;
+    }
+    .card-btn { width: 100%; }
+
+    /* ===== BADGES / STATUS ===== */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      white-space: nowrap;
+    }
+    .tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .tag.atualizando {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--yellow);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .tag.risco {
+      background: rgba(251, 146, 60, 0.14);
+      color: var(--orange);
+      border-color: rgba(251, 146, 60, 0.3);
+    }
+    .tag.manutencao {
+      background: rgba(156, 163, 175, 0.14);
+      color: var(--gray);
+      border-color: rgba(156, 163, 175, 0.3);
+    }
+    .plat-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(72, 45, 106, 0.55);
+      color: #E8DEF8;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+    }
+
+    /* ===== QUOTE BANNER (compact, never oversized) ===== */
+    .quote-wrap {
+      margin-top: 48px;
+      display: flex;
+      justify-content: center;
+    }
+    .quote-wrap img {
+      width: min(680px, 100%);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ===== MODAL ===== */
+    dialog {
+      background: #1C1824;
+      color: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      width: min(540px, 94vw);
+      padding: 24px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+    dialog::backdrop {
+      background: rgba(8, 6, 12, 0.76);
+      backdrop-filter: blur(4px);
+    }
+    .dlg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .dlg-head h2 { font-size: 1.55rem; }
+    .dlg-warn {
+      background: rgba(251, 146, 60, 0.1);
+      border: 1px solid rgba(251, 146, 60, 0.3);
+      color: #FED7AA;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      margin: 12px 0 16px;
+    }
+    .variant-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .variant-info { display: flex; flex-direction: column; gap: 2px; }
+    .variant-info strong { font-size: 0.96rem; }
+    .variant-info span { font-size: 0.8rem; color: var(--muted); }
+    .variant-right { display: flex; align-items: center; gap: 12px; }
+    .variant-price { font-weight: 800; color: var(--cyan); font-size: 1.05rem; white-space: nowrap; }
+
+    /* ===== SUBPAGES ===== */
+    .page-title {
+      font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+      margin-bottom: 6px;
+    }
+    .page-sub { color: var(--muted); margin: 0 0 22px; }
+
+    .status-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .status-group h2 { font-size: 1.25rem; margin-bottom: 12px; }
+    .status-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+    .status-item:first-of-type { border-top: 0; }
+
+    .guide-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      margin-top: 16px;
+    }
+    .cart-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    textarea {
+      width: 100%;
+      height: 160px;
+      background: #120F16;
+      color: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px;
+      font: 14px/1.5 ui-monospace, SFMono-Regular, monospace;
+      margin-top: 10px;
+    }
+    .vazio {
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .vazio img { width: 170px; margin: 0 auto 12px; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(16, 14, 20, 0.85);
+      padding: 28px 0 32px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .footer-links a { color: #E4DEF0; font-weight: 500; }
+    .cookie-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+
+    /* ===== ICONS ===== */
+    .game-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .game-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #141218;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .game-icon-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Hey Comic", Fredoka, sans-serif;
+      font-size: 1rem;
+      color: var(--cyan);
+      background: rgba(72, 45, 106, 0.65);
+    }
+    .chip-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .prod-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .prod-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #141218;
+      padding: 2px;
+    }
+    .status-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #141218;
+    }
+    .status-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+
+    /* ===== ADMIN DASHBOARD ===== */
+
+    .admin-shell,
+    .admin-shell h1,
+    .admin-shell h2,
+    .admin-shell h3,
+    .admin-shell .page-title,
+    .admin-shell .kpi-val,
+    .admin-shell button {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif !important;
+      letter-spacing: -0.01em;
+    }
+    .admin-shell .page-title { font-weight: 800; }
+    .admin-shell h3 { font-weight: 700; }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .admin-tab {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .admin-tab.active {
+      background: var(--cyan);
+      color: #131118;
+      border-color: var(--cyan);
+    }
+
+    .admin-kpis {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 0.82rem; color: var(--muted); }
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+    .admin-warn {
+      background: rgba(251, 146, 60, 0.1);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      color: #FED7AA;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+    .admin-table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 0.9rem;
+    }
+    .admin-table th, .admin-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .admin-table th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .admin-table tr:last-child td { border-bottom: 0; }
+    .admin-row-off { opacity: 0.55; }
+    .toggle-btn {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .toggle-on { background: rgba(52, 211, 153, 0.16); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .toggle-off { background: rgba(156, 163, 175, 0.14); color: var(--gray); border: 1px solid rgba(156, 163, 175, 0.3); }
+    .pay-choice {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .pay-opt {
+      flex: 1;
+      min-width: 150px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #15121A;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .pay-opt.active {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+
+    /* ===== CUSTOMER DASHBOARD (#painel) ===== */
+    .client-shell {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .client-shell h1, .client-shell h2, .client-shell h3,
+    .client-shell button, .client-shell input {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .client-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .client-back {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .client-back:hover { color: #fff; text-decoration: none; }
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 20px;
+    }
+    .profile-main {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .profile-avatar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .profile-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid var(--border-strong);
+      background: #14111A;
+    }
+    .avatar-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+    .avatar-btn:hover { color: var(--cyan); background: transparent; }
+    .profile-info { flex: 1; min-width: 240px; }
+    .profile-eyebrow {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .profile-name {
+      font-size: clamp(1.5rem, 2.8vw, 1.9rem);
+      font-weight: 800;
+      color: #fff;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .profile-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+    .discord-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(88, 101, 242, 0.2);
+      color: #8EA1E1;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .nick-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .nick-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nick-row input {
+      width: 280px;
+      max-width: 100%;
+      background: #14111A;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 0.92rem;
+    }
+    .nick-row input:focus { outline: none; border-color: var(--cyan); }
+    .nick-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .profile-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .pkpi {
+      background: #15121B;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .pkpi-label { font-size: 0.8rem; color: var(--muted); }
+    .pkpi-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+    .client-tabs-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .client-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: #15121B;
+      border: 1px solid var(--border);
+    }
+    .ctab {
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ctab:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .ctab.active {
+      background: #FFFFFF;
+      color: #141218;
+    }
+    .ctab.active:hover { background: #FFFFFF; color: #141218; }
+    .key-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .key-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .key-card-demo {
+      border: 1.5px dashed rgba(250, 204, 21, 0.65);
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.04), var(--card) 35%);
+    }
+    .demo-model-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #FDE047;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .key-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .key-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 3px;
+    }
+    .key-card-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .order-status {
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .order-status.ok { color: var(--green); }
+    .order-status.wait { color: var(--yellow); }
+    .order-status.cancel { color: var(--orange); }
+    .key-field-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .key-box-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .key-code-box {
+      flex: 1;
+      min-width: 0;
+      background: #120F17;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      color: #F3EFFA;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .key-icon-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: #15121B;
+      border: 1px solid var(--border-strong);
+      color: #EAE5F2;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .key-icon-btn:hover { border-color: var(--cyan); color: var(--cyan); background: #1A1622; }
+    .key-status-panel {
+      margin-top: 12px;
+      background: #15121B;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .key-status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .kbadge-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .kbadge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .kbadge.active { background: rgba(52, 211, 153, 0.14); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .kbadge.waiting { background: rgba(250, 204, 21, 0.14); color: var(--yellow); border: 1px solid rgba(250, 204, 21, 0.35); }
+    .kbadge.paused { background: rgba(96, 165, 250, 0.14); color: #60A5FA; border: 1px solid rgba(96, 165, 250, 0.35); }
+    .kbadge.expired { background: rgba(156, 163, 175, 0.14); color: var(--gray); border: 1px solid rgba(156, 163, 175, 0.3); }
+    .key-id-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .key-meta-box {
+      background: #100D15;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .key-meta-box strong { color: #fff; font-weight: 600; }
+    .key-hwid-box {
+      background: #100D15;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+    .key-hwid-box span { display: block; color: var(--muted); font-size: 0.75rem; margin-bottom: 2px; }
+    .key-hwid-box strong { color: #fff; font-weight: 600; }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .dl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dl-card h3 { margin: 0; font-size: 1rem; color: #fff; }
+    .dl-card p { margin: 0; font-size: 0.84rem; color: var(--muted); flex: 1; }
+    .client-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: rgba(134, 248, 252, 0.05);
+      border: 1px solid rgba(134, 248, 252, 0.22);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+
+    /* ===== FEEDBACK VISUAL DO CARRINHO ===== */
+    .btn-added, .btn-added:hover {
+      background: #10B981 !important;
+      color: #052E16 !important;
+      border: 1px solid #34D399 !important;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+      font-weight: 800;
+    }
+    .card-in-cart {
+      border-color: rgba(16, 185, 129, 0.55) !important;
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.18);
+    }
+    .in-cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34D399;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .cart-pop {
+      animation: cartPop 0.36s ease;
+    }
+    @keyframes cartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.22); background: #10B981; color: #052E16; }
+      100% { transform: scale(1); }
+    }
+    #toast-cart {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      background: #0F231C;
+      border: 1px solid #34D399;
+      color: #ECFDF5;
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #toast-cart.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    #toast-cart a {
+      color: #6EE7B7;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .admin-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .profile-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-band { grid-template-columns: 1fr; text-align: center; padding: 26px 22px; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-band .row, .hero-stats { justify-content: center; }
+      .hero-mascot img { max-height: 190px; }
+    }
+    @media (max-width: 560px) {
+      .games-grid { grid-template-columns: 1fr; }
+      .admin-kpis { grid-template-columns: 1fr; }
+      .profile-kpis { grid-template-columns: 1fr; }
+      .topbar-inner { gap: 10px; }
+      .logo { font-size: 1.15rem; }
+      .nav-links { width: 100%; order: 3; justify-content: flex-start; }
+      .variant-row { flex-direction: column; align-items: flex-start; }
+      .variant-right { width: 100%; justify-content: space-between; }
+    }
+    :focus-visible { outline: 2px solid var(--cyan) !important; outline-offset: 2px; }
+    .admin-row-off { opacity: 0.75; }
+    .status-item, .status-row-left { flex-wrap: wrap; }
+    #toast-cart:not(.show) { visibility: hidden; }
+    @media (max-width: 560px) { .nav-links { flex-wrap: nowrap; overflow-x: auto; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="#inicio">
+        <img src="img/logo.webp" alt="Logo Dayst Community">
+        <span>Dayst Community</span>
+      </a>
+      <nav class="nav-links" id="nav">
+        <a href="#inicio">Início</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#status">Status</a>
+        <a href="#guias">Guias</a>
+        <a href="#avaliacoes">Avaliações</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn ghost" id="nav-auth" href="#login" style="padding:8px 14px">Entrar</a>
+        <a class="nav-cart" href="#carrinho">Carrinho <span class="cart-badge" id="n">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+  <dialog id="dlg"></dialog>
+
+  <div id="toast-cart" role="status" aria-live="polite"><span id="toast-cart-txt"></span><a href="#carrinho" onclick="hideCartToast()">Ver carrinho →</a></div>
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-links">
+          <a href="#termos">Termos</a>
+          <a href="#privacidade">Privacidade</a>
+          <a href="#reembolso">Reembolso</a>
+          <a href="https://discord.gg/h6DkaZM7zd" target="_blank" rel="noopener">Discord</a>
+          <a href="https://www.tiktok.com/@dayst.community" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.youtube.com/@daystclips" target="_blank" rel="noopener">YouTube</a>
+        </div>
+        <p style="margin:0;max-width:680px">Loja independente, sem vínculo oficial com os jogos citados. O uso de programas de terceiros pode violar os termos dos jogos e causar banimento da conta.</p>
+      </div>
+      <div class="cookie-bar" id="cookie">
+        <span>O carrinho fica salvo apenas no seu navegador.</span>
+        <button class="alt" style="padding:6px 12px;font-size:0.84rem" onclick="this.parentNode.remove()">Entendi</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="produtos.js"></script>
+  <script>
+    const $ = s => document.querySelector(s);
+    const app = $('#app');
+    const P = DADOS.products;
+    const G = DADOS.games;
+
+    const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const ST = {
+      atualizado: 'Atualizado',
+      atualizando: 'Atualizando',
+      risco: 'Use por sua conta e risco',
+      manutencao: 'Manutenção'
+    };
+
+    // Mapeamento automático da API pública https://api.schvis.com/update
+    const STATUS_API_URL = 'https://api.schvis.com/update';
+    const STATUS_API_MAP = {
+      'UNICORE': 'unicore',
+      'ANTIADDICT': 'antiaddict',
+      'SHIKAM': 'shikam',
+      'SHIKA': 'shika',
+      'MGI': 'mgi',
+      'MINTYSR': 'mintysr',
+      'UNISTAR': 'unistar',
+      'MEME': 'meme',
+      'UNIWAVES': 'uniwaves',
+      'KITTENWAVES': 'kittenwaves',
+      'SLASH': 'slash',
+      'TORAKO': 'torako',
+      'TORAKOPC': 'torakopc', // sem status na API
+      'ECHO': 'echo',
+      'MINTYZZZ': 'mintyzzz',
+      'ZZZM': 'mintyzzzm',
+      'UNIZONE': 'unizone',
+      'MINTYNTE': 'mintynte',
+      'UNINTE': 'uninte',
+      'LUMENNTE': 'lumennte',
+      'UNIENDFIELD': 'uniendfield',
+      'MINTY-AE': 'mintyae',
+      'KITTEFIELD': 'kittenfield',
+      'LUMENAE': 'lumenae',
+      'UNIANIIMO': 'unianiimo',
+      'MITSUSP': 'mitsusp',
+      'MITSUSPM': 'mitsuspm',
+      'UNISP': 'unisp',
+      'KITTENPALACE': 'kittenpalace',
+      'MINTY-SP': 'mintysp',
+      'ANIIMI': 'aniimi'
+    };
+    let statusSyncInfo = { ok: false, time: null, matched: 0 };
+
+    function mapApiStatus(item) {
+      const s = String(item.status || '').toLowerCase();
+      const c = String(item.statusColor || '').toLowerCase();
+      if (s.includes('risk')) return 'risco';
+      if (s.includes('outdated') || s.includes('not updated')) return 'atualizando';
+      if (s.includes('updating') || s.includes('maintenance') || s.includes('update')) {
+        if (!s.includes('updated')) return 'atualizando';
+      }
+      if (s.includes('offline') || s.includes('down') || s.includes('detected') || c === 'red') return 'manutencao';
+      if (s.includes('updated') || c === 'green') return 'atualizado';
+      if (c === 'yellow') return 'atualizando';
+      return null;
+    }
+
+    async function syncLiveStatus() {
+      try {
+        const res = await fetch(STATUS_API_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const items = Array.isArray(data.statusItems) ? data.statusItems : [];
+        const byId = {};
+        items.forEach(it => {
+          if (it && it.id) byId[String(it.id).toLowerCase()] = it;
+        });
+        let matched = 0;
+        P.forEach(p => {
+          const code = String(p.api_code || '').toUpperCase();
+          const apiId = STATUS_API_MAP[code] || code.toLowerCase().replace(/[^a-z0-9]/g, '');
+          const hit = byId[apiId];
+          if (hit) {
+            p.status = mapApiStatus(hit) || BASE[p.id].s;
+            p.live = true;
+            p.status_note = [hit.status, hit.description].filter(Boolean).join(' — ');
+            matched++;
+          }
+        });
+        statusSyncInfo = {
+          ok: true,
+          time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+          matched
+        };
+        if (matched > 0) render();
+      } catch (e) {
+        statusSyncInfo = { ok: false, time: null, matched: 0 };
+      }
+    }
+
+    const hasStock = p => p.variants.some(v => v.in_stock);
+    const minPrice = p => Math.min(...(hasStock(p) ? p.variants.filter(v => v.in_stock) : p.variants).map(v => v.price_brl));
+    const tag = p => {
+      const tip = p.status_note ? ` title="${p.status_note.replace(/"/g, '&quot;')}"` : '';
+      return hasStock(p)
+        ? `<span class="tag ${p.status}"${tip}>${ST[p.status]}</span>`
+        : `<span class="tag manutencao"${tip}>Fora de estoque</span>`;
+    };
+
+    const gameStats = slug => {
+      const list = P.filter(p => p.active !== false && p.game_slug === slug);
+      const min = list.length ? Math.min(...list.map(minPrice)) : 0;
+      return { count: list.length, min };
+    };
+
+
+    const GAME_ICONS = {
+      'genshin-impact': 'img/icons/game-genshin-impact.webp',
+      'honkai-star-rail': 'img/icons/game-honkai-star-rail.webp',
+      'neverness-to-everness': 'img/icons/game-neverness-to-everness.webp',
+      'wuthering-waves': 'img/icons/game-wuthering-waves.webp',
+      'zenless-zone-zero': 'img/icons/game-zenless-zone-zero.webp',
+      'arknights-endfield': 'img/icons/game-arknights-endfield.webp',
+      'aniimo': 'img/icons/game-aniimo.webp',
+      'silver-palace': 'img/icons/game-silver-palace.webp'
+    };
+
+    function getMenuIcon(p) {
+      const n = (p.name + ' ' + (p.api_code || '')).toUpperCase();
+      if (n.includes('ADDICT')) return 'img/icons/menu-addict.webp';
+      if (n.includes('MINTY') || n.includes('MGI')) return 'img/icons/menu-minty.webp';
+      if (n.includes('UNI')) return 'img/icons/menu-unicore.webp';
+      if (n.includes('SHIBAL')) return 'img/icons/menu-shibal.webp';
+      if (n.includes('SHIKA') || n.includes('MEME') || n.includes('TORAKO') || n.includes('MITSU') || n.includes('ANIIMI')) return 'img/icons/menu-shika.webp';
+      if (n.includes('LUMEN')) return 'img/icons/menu-lumen.webp';
+      if (n.includes('SLASH')) return 'img/icons/menu-slash.webp';
+      if (n.includes('IOS') || n.includes('UDID') || n.includes('CERT')) return 'img/icons/menu-ios-cert.webp';
+      return null; // Nunca usar ícone do jogo em produto/menu
+    }
+
+    const renderGameIcon = (slug, name, cls = 'game-icon') => {
+      const src = GAME_ICONS[slug];
+      if (src) return `<img class="${cls}" src="${src}" alt="${name}" loading="lazy">`;
+      const ini = name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      return `<span class="${cls} game-icon-fallback">${ini}</span>`;
+    };
+
+    const renderProdIcon = (p, cls = 'prod-icon') => {
+      const src = getMenuIcon(p);
+      if (src) return `<img class="${cls}" src="${src}" alt="${p.name}" loading="lazy">`;
+      const ini = p.name.toUpperCase().startsWith('KITT') ? 'KT' : p.name.slice(0, 2).toUpperCase();
+      return `<span class="${cls} game-icon-fallback" title="Ícone do dev pendente">${ini}</span>`;
+    };
+
+
+    // ===== CONTROLE LOCAL DO PAINEL ADMIN (Fase 1 - nunca salva X-API-Key no site) =====
+    let adminCfg = { usd: '', markup: '', minFee: '' };
+    let adminCosts = {}; // api_code|label -> usd cost (somente local no navegador)
+    let adminSales = []; // registro local de vendas
+    let adminFilter = 'todos';
+    let adminTab = 'produtos';
+    let adminSearch = '';
+    let payMethod = 'Pix';
+
+    const BASE = {};
+    P.forEach(p => { BASE[p.id] = { a: p.active !== false, s: p.status }; p.variants.forEach(v => BASE[v.id] = { price: v.price_brl, stock: v.stock_count }); });
+    const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+    const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { alert('Armazenamento do navegador cheio.'); } };
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+    adminCfg = read('dayst_admin_cfg', adminCfg);
+    adminCosts = read('dayst_admin_costs', {});
+    localStorage.removeItem('dayst_admin_overrides');
+    const ov = read('dayst_catalog_v2', {});
+    let removedIds = ov.removed || [];
+    for (let i = P.length - 1; i >= 0; i--) if (removedIds.includes(P[i].id)) P.splice(i, 1);
+    P.forEach(p => {
+      if (ov.active && p.id in ov.active) p.active = ov.active[p.id];
+      p.variants.forEach(v => Object.assign(v, ov.variants?.[v.id]));
+    });
+
+    const visibleProducts = () => P.filter(p => p.active !== false);
+
+    function saveCatalog() {
+      const active = {}, variants = {};
+      P.forEach(p => {
+        if ((p.active !== false) !== BASE[p.id].a) active[p.id] = p.active !== false;
+        p.variants.forEach(v => { if (v.price_brl !== BASE[v.id].price || v.stock_count !== BASE[v.id].stock) variants[v.id] = { price_brl: v.price_brl, price_formatted: brl(v.price_brl), stock_count: v.stock_count, in_stock: v.in_stock }; });
+      });
+      write('dayst_catalog_v2', { active, variants, removed: removedIds });
+      write('dayst_admin_cfg', adminCfg); write('dayst_admin_costs', adminCosts);
+    }
+    const saveSales = () => write('dayst_admin_sales', adminSales);
+    function reload() {
+      adminSales = read('dayst_admin_sales', []); orderChats = read('dayst_chats', {});
+      demoAccounts = read('dayst_accounts', []); currentUser = read('dayst_user', null); cart = read('cart', []);
+    }
+    const guest = localStorage.getItem('dayst_guest') || 'g' + Math.random().toString(36).slice(2);
+    localStorage.setItem('dayst_guest', guest);
+    const owns = s => currentUser ? currentUser.role === 'admin' || s.buyerEmail === currentUser.email : !s.buyerEmail && s.guest === guest;
+    function syncAccount() {
+      write('dayst_user', currentUser);
+      const acc = demoAccounts.find(a => a.email === currentUser.email);
+      if (acc) { acc.name = currentUser.name; acc.avatar = currentUser.avatar; saveDemoAccounts(); }
+    }
+    const maxQty = v => v.stock_count || 99;
+    function cleanCart() {
+      cart = cart.filter(i => { const f = find(i.id); return f && f.p.active !== false && f.v.in_stock; });
+      cart.forEach(i => i.q = Math.min(i.q, maxQty(find(i.id).v)));
+    }
+
+    function roundTo90(val) {
+      const base = Math.ceil(val);
+      return Number(((base - 0.1) >= val ? (base - 0.1) : (base + 0.9)).toFixed(2));
+    }
+
+    function toggleProductActive(id) {
+      const p = P.find(x => x.id === id);
+      if (!p) return;
+      p.active = (p.active === false) ? true : false;
+      saveCatalog();
+      render();
+    }
+
+    function removeProductAdmin(id) {
+      const p = P.find(x => x.id === id);
+      if (!p) return;
+      if (!confirm(`Remover "${p.name}" da lista? (Você poderá restaurar se limpar os dados locais.)`)) return;
+      const idx = P.indexOf(p);
+      if (idx >= 0) P.splice(idx, 1);
+      if (!removedIds.includes(id)) removedIds.push(id);
+      saveCatalog();
+      render();
+    }
+
+    function recalcPricesFromCosts() {
+      const [usd, markup, minFee] = ['#adm-usd', '#adm-markup', '#adm-min'].map(s => parseFloat($(s).value));
+      if (!(usd > 0) || !(markup >= 0) || !(minFee >= 0)) return alert('Preencha dólar, markup e taxa mínima.');
+      adminCfg = { usd, markup, minFee };
+      let updated = 0;
+      P.forEach(p => {
+        p.variants.forEach(v => {
+          const k = `${String(p.api_code || '').toUpperCase()}|${String(v.label || '').toUpperCase()}`;
+          const costUsd = adminCosts[k];
+          if (typeof costUsd === 'number' && costUsd >= 0) {
+            const conv = costUsd * usd;
+            const target = Math.max(conv * (1 + markup / 100), conv + minFee);
+            v.price_brl = roundTo90(target);
+            v.price_formatted = brl(v.price_brl);
+            updated++;
+          }
+        });
+      });
+      saveCatalog();
+      alert(updated > 0
+        ? `${updated} planos recalculados (terminando em ,90)!`
+        : 'Importe primeiro o JSON da API para recalcular usando os custos em dólar.');
+      render();
+    }
+
+    function importApiJson() {
+      const raw = ($('#adm-json').value || '').trim();
+      if (!raw) return alert('Cole o JSON retornado de GET /v1/reseller/products.');
+      try {
+        const parsed = JSON.parse(raw);
+        const map = parsed.products || parsed;
+        if (typeof map !== 'object' || Array.isArray(map)) throw new Error('Formato inválido');
+        let matched = 0;
+        let newCount = 0;
+        Object.entries(map).forEach(([apiCode, variants]) => {
+          if (!Array.isArray(variants)) return;
+          const upCode = apiCode.toUpperCase();
+          variants.forEach(it => {
+            const label = String(it.name || it.label || '').trim();
+            if (typeof it.price === 'number') {
+              adminCosts[`${upCode}|${label.toUpperCase()}`] = it.price;
+            }
+            const prod = P.find(x => String(x.api_code || '').toUpperCase() === upCode);
+            if (prod) {
+              const v = prod.variants.find(x => x.label.toUpperCase().replace(/[^A-Z0-9]/g,'') === label.toUpperCase().replace(/[^A-Z0-9]/g,''));
+              if (v) {
+                if (typeof it.stock === 'number') {
+                  v.stock_count = it.stock;
+                  v.in_stock = it.stock > 0;
+                }
+                matched++;
+              }
+            } else {
+              newCount++;
+            }
+          });
+        });
+        saveCatalog();
+        alert(`JSON importado com sucesso! ${matched} variantes atualizadas no estoque/custo local.${newCount ? ` (${newCount} variantes novas da API ainda não cadastradas na vitrine.)` : ''}`);
+        render();
+      } catch (e) {
+        alert('Erro ao ler o JSON. Confira se você copiou o retorno completo da API.');
+      }
+    }
+
+
+    function setSaleStatus(orderId, newStatus) {
+      reload();
+      const s = adminSales.find(x => x.orderId === orderId);
+      if (!s) return;
+      s.status = newStatus;
+      saveSales();
+      render();
+    }
+
+    function clearCancelledSales() {
+      reload();
+      adminSales.filter(x => x.status === 'Cancelado').forEach(x => delete orderChats[x.orderId]); saveOrderChats();
+      adminSales = adminSales.filter(x => x.status !== 'Cancelado');
+      saveSales();
+      render();
+    }
+
+    function exportProdutosJs() {
+      // Exporta SOMENTE dados públicos (sem custos USD, sem margem e sem chaves de API!)
+      const cleanData = {
+        ...DADOS,
+        meta: {
+          ...DADOS.meta,
+          updated_at: new Date().toISOString().slice(0, 10),
+          total_products: visibleProducts().length,
+          total_variants: visibleProducts().reduce((a, p) => a + p.variants.length, 0)
+        },
+        products: P.map(({ live, status_note, ...p }) => ({ ...p, status: BASE[p.id].s, active: p.active !== false }))
+      };
+      const fileTxt =
+        `// EDITE AQUI ou exporte pelo painel #admin. Preço: mude "price_brl". Sem estoque: "in_stock": false.\n` +
+        `// Status: atualizado | atualizando | risco | manutencao\n` +
+        `const DISCORD = "${DISCORD}";\n` +
+        `const FEEDBACKS = "${FEEDBACKS}";\n` +
+        `const TIKTOK = "${TIKTOK}";\n` +
+        `const YOUTUBE = "${YOUTUBE}";\n` +
+        `const DADOS = ${JSON.stringify(cleanData, null, 2)};\n`;
+      const blob = new Blob([fileTxt], { type: 'application/javascript;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'produtos.js';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function setPayMethod(m) {
+      payMethod = m;
+      document.querySelectorAll('.pay-opt').forEach(b => b.classList.toggle('active', b.dataset.pay === m));
+    }
+
+
+    // ===== SESSÃO PROVISÓRIA DE TESTE (Fase 1 - apenas visual/local) =====
+    let currentUser = null;
+    let clientTab = 'compras';
+    let revealedKeys = {};
+    let nickSavedMsg = '';
+    let activeChatOrderId = '';
+        // Cupons de desconto (fácil de editar para sua loja)
+    const COUPONS = {
+      'DAYST10': { type: 'percent', value: 10, label: '10% OFF' },
+      'BEMVINDO5': { type: 'percent', value: 5, label: '5% OFF' },
+      'VIP15': { type: 'percent', value: 15, label: '15% OFF' }
+    };
+    let appliedCoupon = '';
+    let couponFeedback = '';
+    let couponIsError = false;
+
+    function calcDiscount(subtotal, code) {
+      const c = COUPONS[(code || '').toUpperCase()];
+      if (!c) return 0;
+      if (c.type === 'percent') return Math.round(subtotal * (c.value / 100) * 100) / 100;
+      return Math.min(subtotal, Number(c.value || 0));
+    }
+    function finalTotal() {
+      const sub = total();
+      return Math.max(0, Math.round((sub - calcDiscount(sub, appliedCoupon)) * 100) / 100);
+    }
+    function applyCoupon() {
+      const inp = $('#cup');
+      const code = (inp?.value || '').trim().toUpperCase();
+      if (!code) {
+        appliedCoupon = '';
+        couponFeedback = 'Digite um cupom válido (ex: DAYST10).';
+        couponIsError = true;
+        render();
+        return;
+      }
+      if (!COUPONS[code]) {
+        appliedCoupon = '';
+        couponFeedback = `Cupom "${code}" não encontrado.`;
+        couponIsError = true;
+        render();
+        return;
+      }
+      appliedCoupon = code;
+      couponFeedback = `Cupom "${code}" (${COUPONS[code].label}) aplicado!`;
+      couponIsError = false;
+      render();
+    }
+    function clearCoupon() {
+      appliedCoupon = '';
+      if ($('#cup')) $('#cup').value = '';
+      couponFeedback = '';
+      couponIsError = false;
+      render();
+    }
+    let demoAccounts = [];
+    let orderChats = {};
+    try { demoAccounts = JSON.parse(localStorage.getItem('dayst_accounts') || '[]'); } catch (e) {}
+    try { orderChats = JSON.parse(localStorage.getItem('dayst_chats') || '{}'); } catch (e) {}
+    function saveDemoAccounts() { try { localStorage.setItem('dayst_accounts', JSON.stringify(demoAccounts)); } catch (e) {} }
+    function saveOrderChats() { try { localStorage.setItem('dayst_chats', JSON.stringify(orderChats)); } catch (e) {} }
+    function ensureChat(orderId) {
+      if (!orderChats[orderId]) {
+        orderChats[orderId] = [
+          {
+            from: 'system',
+            author: 'Sistema Demo',
+            text: `Chat do pedido #${orderId} iniciado. Assim que o pagamento for confirmado, o Admin envia a chave manualmente por aqui.`,
+            time: new Date().toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' })
+          }
+        ];
+        saveOrderChats();
+      }
+      return orderChats[orderId];
+    }
+    function openOrderChat(orderId) {
+      reload();
+      activeChatOrderId = orderId;
+      ensureChat(orderId);
+      window.location.href = 'chat.html?pedido=' + encodeURIComponent(orderId);
+    }
+    function simulatePayOrder(orderId) {
+      reload();
+      const s = adminSales.find(x => x.orderId === orderId);
+      if (!s) return;
+      s.status = 'Pago';
+      saveSales();
+      ensureChat(orderId).push({
+        from: 'system',
+        author: 'Sistema Demo',
+        text: `Pagamento confirmado (simulação DEMO)! Agora o Admin pode liberar sua chave manualmente neste chat.`,
+        time: new Date().toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' })
+      });
+      saveOrderChats();
+      activeChatOrderId = orderId;
+      render();
+    }
+    let toastTimer = null;
+    function showCartToast(label) {
+      const el = $('#toast-cart');
+      const tx = $('#toast-cart-txt');
+      if (!el || !tx) return;
+      tx.textContent = `✓ ${label} adicionado ao carrinho!`;
+      ($('#dlg').open ? $('#dlg') : document.body).appendChild(el);
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+    function hideCartToast() {
+      const el = $('#toast-cart');
+      if (el) el.classList.remove('show');
+    }
+    try { currentUser = JSON.parse(localStorage.getItem('dayst_user') || 'null'); } catch (e) {}
+
+    const DEMO_CLIENT_KEYS = [
+      {
+        id: 'AB9121F6C9',
+        isDemo: true,
+        title: 'AntiAddict — 3 dias',
+        date: '25 de dez. de 2026',
+        price: 18.90,
+        method: 'Pix',
+        orderStatus: 'Concluído',
+        key: 'ANTIADDICT-ab9121f6c9-8qwKXbSf2X08u9e7-DEMO-ACTIVE',
+        keyStatus: 'active',
+        paused: false,
+        expiresText: 'Expira em:',
+        expiresValue: '29/12/2026, 16:17',
+        hwidResets: 0,
+        icon: 'img/icons/menu-addict.webp'
+      },
+      {
+        id: 'EF32705B28',
+        isDemo: true,
+        title: 'AntiAddict — 1 dia',
+        date: '25 de dez. de 2026',
+        price: 11.90,
+        method: 'Pix',
+        orderStatus: 'Concluído',
+        key: 'ANTIADDICT-ef32705b28-1ryxz000fxVH-DEMO-WAIT',
+        keyStatus: 'waiting',
+        paused: true,
+        expiresText: 'Expira em:',
+        expiresValue: 'Não ativada ainda (inicia no 1º uso)',
+        hwidResets: 1,
+        icon: 'img/icons/menu-addict.webp'
+      },
+      {
+        id: '7C4A92D110',
+        isDemo: true,
+        title: 'Unicore — 7 dias',
+        date: '12 de dez. de 2026',
+        price: 39.90,
+        method: 'Cartão',
+        orderStatus: 'Concluído',
+        key: 'UNICORE-7c4a92d110-9kLp20xMq44z-DEMO-EXP',
+        keyStatus: 'expired',
+        paused: false,
+        expiresText: 'Expirou em:',
+        expiresValue: '19/12/2026, 22:05',
+        hwidResets: 0,
+        icon: 'img/icons/menu-unicore.webp'
+      }
+    ];
+
+    function maskKey(k) {
+      if (!k || k.length < 18) return k;
+      return k.slice(0, 14) + '••••••••••••' + k.slice(-6);
+    }
+
+    function toggleKeyReveal(id) {
+      revealedKeys[id] = !revealedKeys[id];
+      render();
+    }
+
+    function copyClientKey(id, keyVal, btn) {
+      navigator.clipboard?.writeText(keyVal);
+      const old = btn.innerHTML;
+      btn.innerHTML = '✓';
+      btn.style.color = 'var(--green)';
+      setTimeout(() => { btn.innerHTML = old; btn.style.color = ''; }, 1400);
+    }
+
+    function saveClientNick() {
+      reload();
+      const inp = $('#client-nick');
+      if (!inp || !currentUser) return;
+      const val = (inp.value || '').trim();
+      if (val.length < 2 || val.length > 24) {
+        nickSavedMsg = 'Use entre 2 e 24 caracteres.';
+        render();
+        return;
+      }
+      currentUser.name = val;
+      syncAccount();
+      nickSavedMsg = 'Apelido salvo ✓';
+      render();
+      setTimeout(() => { nickSavedMsg = ''; if (location.hash === '#painel') render(); }, 2200);
+    }
+
+    function triggerAvatarUpload() {
+      const inp = $('#avatar-file');
+      if (inp) inp.click();
+    }
+
+    function onAvatarSelected(ev) {
+      const file = ev.target.files?.[0];
+      if (!file || !currentUser) return;
+      if (file.size > 500 * 1024) {
+        alert('Escolha uma imagem menor que 500 KB.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentUser.avatar = reader.result;
+        syncAccount();
+        render();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateAuthNav() {
+      const el = $('#nav-auth');
+      if (!el) return;
+      if (currentUser) {
+        el.textContent = currentUser.role === 'admin' ? 'Minha conta' : 'Meu perfil';
+        el.href = '#painel';
+      } else {
+        el.textContent = 'Entrar';
+        el.href = '#login';
+      }
+    }
+
+    function doDemoLogin(ev) {
+      ev.preventDefault();
+      const user = ($('#login-user').value || '').trim();
+      const pass = ($('#login-pass').value || '').trim();
+      const err = $('#login-err');
+      if (user === 'Admin' && pass === 'admin') {
+        currentUser = {
+          name: 'Admin',
+          role: 'admin',
+          email: 'admin@dayst.local',
+          provider: 'Conta proprietário',
+          since: 'dez. de 2026',
+          avatar: 'img/mascote.webp'
+        };
+        localStorage.setItem('dayst_user', JSON.stringify(currentUser));
+        location.hash = 'painel';
+        render();
+        return;
+      }
+      const acc = demoAccounts.find(a => (a.email.toLowerCase() === user.toLowerCase() || a.name.toLowerCase() === user.toLowerCase()) && a.pass === pass);
+      if (acc) {
+        currentUser = {
+          name: acc.name,
+          role: 'user',
+          email: acc.email,
+          provider: 'Conta DEMO local',
+          since: acc.since,
+          avatar: acc.avatar || 'img/mascote.webp'
+        };
+        localStorage.setItem('dayst_user', JSON.stringify(currentUser));
+        location.hash = 'painel';
+        render();
+      } else {
+        err.hidden = false;
+        err.textContent = 'Usuário ou senha inválidos. Use Admin / admin ou crie uma conta DEMO ao lado.';
+      }
+    }
+
+    function doRegisterDemo(ev) {
+      ev.preventDefault();
+      const name = ($('#reg-name').value || '').trim();
+      const email = ($('#reg-email').value || '').trim().toLowerCase();
+      const pass = ($('#reg-pass').value || '').trim();
+      const err = $('#reg-err');
+      if (name.length < 2 || !email.includes('@') || pass.length < 3) {
+        err.hidden = false;
+        err.textContent = 'Preencha apelido (mín. 2), e-mail válido e senha fictícia (mín. 3).';
+        return;
+      }
+      if (demoAccounts.some(a => a.email === email)) {
+        err.hidden = false;
+        err.textContent = 'Esse e-mail já foi cadastrado nesta DEMO. Use o login à esquerda.';
+        return;
+      }
+      const since = new Date().toLocaleDateString('pt-BR', { month:'short', year:'numeric' }).replace('.', '');
+      const acc = { name, email, pass, since };
+      demoAccounts.push(acc);
+      saveDemoAccounts();
+      currentUser = { name, role: 'user', email, provider: 'Conta DEMO local', since, avatar: 'img/mascote.webp' };
+      localStorage.setItem('dayst_user', JSON.stringify(currentUser));
+      location.hash = 'painel';
+      render();
+    }
+
+    function doCustomerDemoLogin() {
+      const emailInp = document.querySelector('#login-email');
+      const email = (emailInp?.value || '').trim() || 'cliente.demo@discord.local';
+      currentUser = {
+        name: 'casual_dayst',
+        role: 'user',
+        email,
+        provider: 'Conectado via Discord',
+        since: 'abr. de 2026',
+        avatar: 'img/mascote.webp'
+      };
+      localStorage.setItem('dayst_user', JSON.stringify(currentUser));
+      location.hash = 'painel';
+      render();
+    }
+
+    function doLogout() {
+      currentUser = null;
+      localStorage.removeItem('dayst_user');
+      location.hash = 'inicio';
+      render();
+    }
+
+    let cart = [];
+    try { cart = JSON.parse(localStorage.cart || '[]'); } catch (e) {}
+    const find = id => {
+      for (const p of P) for (const v of p.variants) if (v.id === id) return { p, v };
+    };
+    cart = cart.filter(i => find(i.id));
+
+    function save() {
+      try { localStorage.cart = JSON.stringify(cart); } catch (e) {}
+      $('#n').textContent = cart.reduce((a, i) => a + i.q, 0);
+    }
+
+    let homeFilter = '';
+    function setHomeFilter(slug, stay) {
+      homeFilter = slug;
+      const VP = visibleProducts(); const list = homeFilter ? VP.filter(p => p.game_slug === homeFilter) : VP;
+      const el = $('#home-products');
+      if (el) el.innerHTML = list.map(card).join('');
+      document.querySelectorAll('[data-gf]').forEach(b => {
+        b.classList.toggle('active', b.dataset.gf === homeFilter);
+      });
+      const target = $('#secao-produtos');
+      if (slug && target && !stay) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const prodCartQty = p => p.variants.reduce((acc, v) => {
+      const f = cart.find(i => i.id === v.id);
+      return acc + (f ? f.q : 0);
+    }, 0);
+
+    const card = p => {
+      const qCart = prodCartQty(p);
+      return `
+      <article class="card ${qCart ? 'card-in-cart' : ''}">
+        <div class="card-top">
+          ${tag(p)}
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+            ${qCart ? `<span class="in-cart-pill">✓ No carrinho (${qCart})</span>` : ''}
+            <span class="plat-badge">${p.platform}</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="prod-head">
+            ${renderProdIcon(p)}
+            <div>
+              <div class="card-title" style="margin:0">${p.name}</div>
+              <div class="card-game">${p.game} • ${p.variants.length} ${p.variants.length === 1 ? 'plano' : 'planos'}</div>
+            </div>
+          </div>
+          <div class="card-price-block">
+            <span class="price-label">a partir de</span>
+            <span class="price-value">${brl(minPrice(p))}</span>
+          </div>
+        </div>
+        <button class="card-btn" onclick="abrir('${p.id}')">${qCart ? 'Ver planos (no carrinho)' : 'Ver planos'}</button>
+      </article>
+    `;
+    };
+
+    function abrir(id) {
+      const p = P.find(x => x.id === id);
+      $('#dlg').innerHTML = `
+        <div class="dlg-head">
+          <div>
+            <h2>${p.name}</h2>
+            <div class="row" style="margin-top:8px">
+              <span class="plat-badge">${p.game}</span>
+              <span class="plat-badge">${p.platform}</span>
+              ${tag(p)}
+            </div>
+          </div>
+          <button class="ghost" style="padding:6px 12px" onclick="dlg.close()" aria-label="Fechar">✕</button>
+        </div>
+        <div class="dlg-warn">⚠ PC = Windows. Mobile = Android. Não funciona em Mac, iPhone ou iPad (exceto Shika iOS e certificados). Confira antes de comprar. Programas de terceiros possuem risco de banimento da conta do jogo.</div>
+        <div>
+          ${p.variants.map(v => `
+            <div class="variant-row">
+              <div class="variant-info">
+                <strong>${v.label}</strong>
+                <span>${v.platform} • ${v.in_stock ? (v.stock_count ? `${v.stock_count} em estoque` : 'Em estoque') : 'Esgotado'}</span>
+              </div>
+              <div class="variant-right">
+                <span class="variant-price">${brl(v.price_brl)}</span>
+                ${(() => {
+                  const inC = cart.find(x => x.id === v.id);
+                  if (!v.in_stock) return '<button disabled>Esgotado</button>';
+                  return `<button class="${inC ? 'btn-added' : ''}" onclick="add('${v.id}',this)">${inC ? `✓ Adicionado (${inC.q})` : 'Adicionar'}</button>`;
+                })()}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="row" style="justify-content:space-between;margin-top:16px">
+          <a href="#guias" onclick="dlg.close()">Como ativar →</a>
+          <div class="row">
+            <a class="btn alt" href="#carrinho" onclick="dlg.close()">Ir ao carrinho</a>
+            <button class="ghost" onclick="dlg.close()">Fechar</button>
+          </div>
+        </div>
+      `;
+      $('#dlg').showModal();
+    }
+
+    function add(id, b) {
+      const i = cart.find(x => x.id === id);
+      if (i && i.q >= maxQty(find(id).v)) return alert('Limite do estoque atingido.');
+      i ? i.q++ : cart.push({ id, q: 1 });
+      save();
+      const qty = i ? i.q : 1;
+      const item = find(id);
+      b.classList.add('btn-added');
+      b.textContent = `✓ Adicionado (${qty})`;
+      const badge = $('#n');
+      if (badge) {
+        badge.classList.remove('cart-pop');
+        void badge.offsetWidth;
+        badge.classList.add('cart-pop');
+      }
+      if (item) showCartToast(`${item.p.name} (${item.v.label})`);
+      if (location.hash === '' || location.hash === '#inicio') setHomeFilter(homeFilter, true);
+      else if (location.hash === '#produtos' && $('#lista')) filtrar();
+    }
+
+    function filtrar() {
+      const g = $('#fg').value;
+      const pl = $('#fp').value;
+      const t = $('#fb').value.toLowerCase();
+      const L = visibleProducts().filter(p =>
+        (!g || p.game_slug === g) &&
+        (!pl || p.platform === pl || p.variants.some(v => v.platform === pl)) &&
+        p.name.toLowerCase().includes(t)
+      );
+      $('#lista').innerHTML = L.map(card).join('') ||
+        `<div class="vazio" style="grid-column:1/-1"><p>Nada encontrado com esse filtro. Para iOS ou certificado UDID, <a href="${DISCORD}" target="_blank" rel="noopener">abra um ticket no Discord</a>.</p></div>`;
+    }
+
+    function rem(n) { cart.splice(n, 1); save(); render(); }
+    function total() { return cart.reduce((a, i) => a + find(i.id).v.price_brl * i.q, 0); }
+
+    function pedido() {
+      reload();
+      if (!cart.length) return;
+      let orderId;
+      do orderId = 'DAYST-' + Math.floor(1000 + Math.random() * 9000); while (orderChats[orderId] || adminSales.some(s => s.orderId === orderId));
+      const typed = ($('#cup')?.value || '').trim().toUpperCase();
+      if (typed && !COUPONS[typed]) return applyCoupon();
+      cleanCart(); if (!cart.length) return render();
+      const itemsText = cart.map(i => {
+        const { p, v } = find(i.id);
+        return `${i.q}x ${p.name} (${p.game}, ${v.platform}) ${v.label}: ${brl(v.price_brl * i.q)}`;
+      }).join('\n');
+      const itemsShort = cart.map(i => {
+        const { p, v } = find(i.id);
+        return `${i.q}x ${p.name} (${v.label})`;
+      }).join(', ');
+      const ordSub = total();
+      const typedCup = ($('#cup')?.value || '').trim().toUpperCase();
+      const validCup = (appliedCoupon && COUPONS[appliedCoupon]) ? appliedCoupon : (COUPONS[typedCup] ? typedCup : '');
+      const ordDisc = calcDiscount(ordSub, validCup);
+      const ordTotal = Math.max(0, Math.round((ordSub - ordDisc) * 100) / 100);
+      const coupon = validCup || 'nenhum';
+      const buyerName = currentUser?.name || 'Visitante (Demo)';
+      const buyerEmail = currentUser?.email || '';
+
+      adminSales.unshift({
+        orderId,
+        buyerName,
+        buyerEmail,
+        guest,
+        date: new Date().toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }),
+        prod: itemsShort,
+        val: ordTotal,
+        cost: 0,
+        method: payMethod,
+        coupon,
+        status: 'Aguardando',
+        deliveredKey: ''
+      });
+      saveSales();
+
+      const scriptMsg = `Olá! Quero finalizar meu pedido #${orderId}:\n` +
+        itemsText +
+        (ordDisc > 0
+          ? `\nSubtotal: ${brl(ordSub)}\nDesconto (${coupon} - ${COUPONS[coupon].label}): -${brl(ordDisc)}\nTotal com desconto: ${brl(ordTotal)}`
+          : `\nTotal: ${brl(ordTotal)}`) +
+        `\nForma de pagamento: ${payMethod}\nCupom: ${coupon}`;
+
+      ensureChat(orderId).push({
+        from: 'user',
+        author: buyerName,
+        text: scriptMsg,
+        time: new Date().toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' })
+      });
+      saveOrderChats();
+
+      cart = []; save();
+      activeChatOrderId = orderId;
+      window.location.href = 'chat.html?pedido=' + encodeURIComponent(orderId);
+    }
+
+    const legal = (t, sub, sections) => `
+      <h1 class="page-title">${t}</h1>
+      <p class="page-sub">${sub}</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        ${sections.map(([h, body]) => `
+          <div class="card" style="gap:8px">
+            <h3 style="font-size:1.12rem;color:var(--cyan)">${h}</h3>
+            <p style="margin:0;color:#E5E0EE">${body}</p>
+          </div>
+        `).join('')}
+      </div>
+      <div class="row" style="margin-top:18px">
+        <a class="btn alt" href="${DISCORD}" target="_blank" rel="noopener">Falar com o suporte no Discord</a>
+        <a class="btn ghost" href="#produtos">Voltar ao catálogo</a>
+      </div>
+    `;
+
+    const V = {
+      inicio: () => `
+        <section class="hero-band">
+          <div>
+            <span class="hero-eyebrow">✦ Dayst Community • Loja Digital</span>
+            <h1>Um passo mais perto do <span class="seu">seu</span> personagem.</h1>
+            <p class="hero-sub">Escolha seu jogo, compare planos de PC e Mobile e finalize seu pedido em segundos pelo nosso Discord.</p>
+            <div class="row">
+              <a class="btn" href="#produtos">Explorar catálogo</a>
+              <a class="btn alt" href="${DISCORD}" target="_blank" rel="noopener">Entrar no Discord</a>
+            </div>
+            <div class="hero-stats">
+              <span><strong>${G.length}</strong> jogos</span>
+              <span><strong>${visibleProducts().length}</strong> produtos</span>
+              <span><strong>Pix</strong> via ticket</span>
+              <span><strong>PC & Mobile</strong></span>
+            </div>
+          </div>
+          <div class="hero-mascot">
+            <img src="img/mascote.webp" alt="Mascote da Dayst Community">
+          </div>
+        </section>
+
+        <div class="section-head">
+          <div>
+            <h2>Escolha o jogo</h2>
+            <p>Clique em uma categoria para filtrar os produtos logo abaixo.</p>
+          </div>
+        </div>
+        <div class="games-grid">
+          ${G.map(g => {
+            const st = gameStats(g.slug);
+            return `
+              <button class="game-card ${homeFilter === g.slug ? 'active' : ''}" data-gf="${g.slug}" onclick="setHomeFilter(homeFilter === '${g.slug}' ? '' : '${g.slug}')">
+                <div class="game-head">
+                  ${renderGameIcon(g.slug, g.name)}
+                  <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+                    <span class="game-pill" style="align-self:flex-start">${st.count} ${st.count === 1 ? 'opção' : 'opções'}</span>
+                    <span class="game-name">${g.name}</span>
+                    <span class="game-meta">${st.count ? 'a partir de ' + brl(st.min) : 'em breve'}</span>
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="section-head" id="secao-produtos">
+          <div>
+            <h2>Produtos disponíveis</h2>
+            <p>Todos os valores já estão em reais e atualizados conforme a tabela da loja.</p>
+          </div>
+          <a class="btn ghost" href="#produtos">Abrir busca avançada →</a>
+        </div>
+        <div class="filter-bar">
+          <div class="chip-row">
+            <button class="chip ${homeFilter === '' ? 'active' : ''}" data-gf="" onclick="setHomeFilter('')">Todos (${visibleProducts().length})</button>
+            ${G.map(g => `<button class="chip ${homeFilter === g.slug ? 'active' : ''}" data-gf="${g.slug}" onclick="setHomeFilter('${g.slug}')">${GAME_ICONS[g.slug] ? `<img class="chip-icon" src="${GAME_ICONS[g.slug]}" alt="">` : ''}${g.name}</button>`).join('')}
+          </div>
+        </div>
+        <div class="grid" id="home-products">
+          ${(homeFilter ? visibleProducts().filter(p => p.game_slug === homeFilter) : visibleProducts()).map(card).join('')}
+        </div>
+
+        <div class="quote-wrap">
+          <img src="img/frase.webp" alt="Serviços pensados em você, para você.">
+        </div>
+      `,
+
+      produtos: () => `
+        <h1 class="page-title">Catálogo completo</h1>
+        <p class="page-sub">Filtre por jogo, plataforma ou pesquise pelo nome do produto.</p>
+        <div class="row" style="margin-bottom:18px">
+          <select id="fg" onchange="filtrar()" aria-label="Jogo">
+            <option value="">Todos os jogos</option>
+            ${G.map(g => `<option value="${g.slug}">${g.name}</option>`).join('')}
+          </select>
+          <select id="fp" onchange="filtrar()" aria-label="Plataforma">
+            <option value="">Todas as plataformas</option>
+            <option>PC</option>
+            <option>Mobile</option>
+            <option>iOS</option>
+          </select>
+          <input id="fb" oninput="filtrar()" placeholder="Buscar produto..." style="min-width:220px;flex:1">
+        </div>
+        <div class="grid" id="lista">${visibleProducts().map(card).join('')}</div>
+      `,
+
+      status: () => `
+        <h1 class="page-title">Status dos produtos</h1>
+        <p class="page-sub">${statusSyncInfo.ok
+          ? `<span class="tag" style="margin-right:8px">Ao vivo</span> Sincronizado às ${statusSyncInfo.time} (${statusSyncInfo.matched} produtos atualizados via API)`
+          : `Exibindo status salvo em ${DADOS.meta.updated_at.split('-').reverse().join('/')} (aguardando sincronização ao vivo...)`}</p>
+        ${G.map(g => `
+          <div class="status-group">
+            <h2 style="display:flex;align-items:center;gap:10px">${renderGameIcon(g.slug, g.name, 'status-icon')}<span>${g.name}</span></h2>
+            ${visibleProducts().filter(p => p.game_slug === g.slug).map(p => `
+              <div class="status-item">
+                <div class="status-row-left">
+                  ${renderProdIcon(p, 'status-icon')}
+                  <strong>${p.name}</strong>
+                  <span class="plat-badge">${p.platform}</span>
+                </div>
+                ${statusSyncInfo.ok && !p.live ? '<span class="card-game">sem dado ao vivo</span>' : ''}${tag(p)}
+              </div>
+            `).join('')}
+          </div>
+        `).join('')}
+      `,
+
+      guias: () => `
+        <h1 class="page-title">Guias e FAQ</h1>
+        <p class="page-sub">Passo a passo rápido e links oficiais dos painéis de ativação.</p>
+        <div class="guide-grid">
+          <div class="card">
+            <h3>✦ Como comprar</h3>
+            <p style="margin:0;color:var(--muted)">Adicione os planos desejados ao carrinho, clique em Finalizar Compra, copie o resumo no chat e cole em um ticket no Discord. O Pix é finalizado no atendimento.</p>
+          </div>
+          <div class="card">
+            <h3>✦ Como ativar</h3>
+            <p style="margin:0;color:var(--muted)">Acesse o painel oficial do seu produto abaixo e siga a documentação correspondente à sua plataforma (PC ou Mobile).</p>
+          </div>
+          <div class="card" style="border-color:rgba(251,146,60,0.35)">
+            <h3>⚠ Atenção</h3>
+            <p style="margin:0;color:#FED7AA">Nunca compartilhe sua chave com terceiros. Em caso de dúvida sobre compatibilidade, pergunte no ticket antes de ativar.</p>
+          </div>
+        </div>
+        <div class="section-head"><div><h2>Painéis e documentação oficial</h2></div></div>
+        <div class="grid">
+          ${[
+            ['ShikaHub', 'shikahub.org'],
+            ['Unicore', 'dash.unicore.cloud'],
+            ['KindaWindy', 'dash.kindawindy.today'],
+            ['AntiAddict', 'antiaddict.dpdns.org'],
+            ['Lumen', 'lumencloud.space'],
+            ['Documentação PT-BR', 'docs.schvis.com/pt-BR/']
+          ].map(([label, u]) => `
+            <a class="card" href="https://${u}" target="_blank" rel="noopener" style="text-decoration:none">
+              <strong style="color:#fff;font-size:1.05rem">${label}</strong>
+              <span style="color:var(--cyan);font-size:0.88rem">${u} →</span>
+            </a>
+          `).join('')}
+        </div>
+      `,
+
+      avaliacoes: () => `
+        <h1 class="page-title">Avaliações</h1>
+        <p class="page-sub">Confira relatos reais de clientes da Dayst Community.</p>
+        <div class="vazio">
+          <img src="img/mascote-bone.webp" alt="">
+          <p style="color:var(--muted);max-width:460px;margin:0 auto 16px">As avaliações verificadas ficam no nosso canal oficial de feedbacks no Discord.</p>
+          <a class="btn" href="${FEEDBACKS}" target="_blank" rel="noopener">Abrir canal de Feedbacks</a>
+        </div>
+      `,
+
+      carrinho: () => `
+        <h1 class="page-title">Seu carrinho</h1>
+        ${cart.length ? `
+          ${cart.map((i, n) => {
+            const { p, v } = find(i.id);
+            return `
+              <div class="cart-item">
+                <div>
+                  <strong>${i.q}x ${p.name}</strong>
+                  <div style="color:var(--muted);font-size:0.88rem">${p.game} • ${v.label} (${v.platform})</div>
+                </div>
+                <div class="row">
+                  <span class="variant-price">${brl(v.price_brl * i.q)}</span>
+                  <button class="ghost" style="padding:7px 12px" onclick="rem(${n})">Remover</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+          <div class="card" style="margin-top:16px">
+            ${(() => {
+              const sub = total();
+              const disc = calcDiscount(sub, appliedCoupon);
+              const fin = Math.max(0, sub - disc);
+              return `
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <div class="row" style="justify-content:space-between">
+                    <span style="color:var(--muted)">Subtotal</span>
+                    <span style="color:#EAE5F2;font-weight:600">${brl(sub)}</span>
+                  </div>
+                  ${disc > 0 ? `
+                    <div class="row" style="justify-content:space-between">
+                      <span style="color:var(--green)">Desconto (${appliedCoupon} • ${COUPONS[appliedCoupon].label})</span>
+                      <span style="color:var(--green);font-weight:700">-${brl(disc)}</span>
+                    </div>
+                  ` : ''}
+                  <div class="row" style="justify-content:space-between;padding-top:6px;border-top:1px solid var(--border)">
+                    <span style="color:#fff;font-weight:700">Total do pedido</span>
+                    <span class="price-value">${brl(fin)}</span>
+                  </div>
+                </div>
+              `;
+            })()}
+            <div style="margin-top:10px">
+              <span style="font-size:0.84rem;color:var(--muted)">Forma de pagamento</span>
+              <div class="pay-choice">
+                <button type="button" class="pay-opt ${payMethod==='Pix'?'active':''}" data-pay="Pix" onclick="setPayMethod('Pix')">Pix</button>
+                <button type="button" class="pay-opt ${payMethod==='Cartão de Crédito'?'active':''}" data-pay="Cartão de Crédito" onclick="setPayMethod('Cartão de Crédito')">Cartão de Crédito (link no ticket)</button>
+              </div>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <input id="cup" placeholder="Cupom de desconto (opcional)" value="${appliedCoupon}" style="flex:1;min-width:200px">
+              <button type="button" class="alt" onclick="applyCoupon()">Aplicar cupom</button>
+              ${appliedCoupon ? `<button type="button" class="ghost" style="padding:10px 12px" onclick="clearCoupon()">Remover</button>` : ''}
+            </div>
+            <p id="ok" role="status" style="margin:6px 0 0;color:${couponIsError ? 'var(--orange)' : 'var(--green)'};font-size:0.86rem">${esc(couponFeedback)}</p>
+            <div style="margin-top:14px">
+              <button type="button" class="btn-added" style="width:100%;padding:13px 18px;font-size:1rem" onclick="pedido()">Finalizar Compra</button>
+            </div>
+          </div>
+        ` : `
+          <div class="vazio">
+            <img src="img/mascote-bone.webp" alt="">
+            <p style="color:var(--muted)">Seu carrinho ainda está vazio.</p>
+            <a class="btn" href="#produtos">Ver produtos</a>
+          </div>
+        `}
+      `,
+
+      login: () => `
+        <h1 class="page-title">Entrar ou criar conta</h1>
+        <p class="page-sub"><i>Versão DEMO local (GitHub Pages) — cadastro, compras, chat e entrega de chave funcionam de forma fictícia neste navegador. Não use senhas reais.</i></p>
+        <div class="guide-grid" style="max-width:920px;margin-top:8px">
+          <form class="card" onsubmit="doDemoLogin(event)">
+            <h3>Entrar na conta</h3>
+            <input id="login-user" placeholder="Usuário ou e-mail" autocomplete="username" required>
+            <input id="login-pass" type="password" placeholder="Senha" autocomplete="current-password" required>
+            <p id="login-err" hidden style="margin:0;color:var(--orange);font-size:0.84rem"></p>
+            <button type="submit">Entrar</button>
+            <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:6px">
+              <button type="button" class="alt" style="width:100%" onclick="doCustomerDemoLogin()">Entrar rápido como Cliente Demo</button>
+            </div>
+          </form>
+          <form class="card" onsubmit="doRegisterDemo(event)">
+            <h3>Criar conta de cliente (Demo)</h3>
+            <input id="reg-name" placeholder="Seu apelido (ex: JoaoPlayer)" maxlength="24" required>
+            <input id="reg-email" type="email" placeholder="seu@email.com (fictício)" required>
+            <input id="reg-pass" type="password" placeholder="Crie uma senha fictícia" required>
+            <p id="reg-err" hidden style="margin:0;color:var(--orange);font-size:0.84rem"></p>
+            <button type="submit" class="alt">Cadastrar e entrar</button>
+          </form>
+        </div>
+      `,
+
+      painel: () => {
+        if (!currentUser) {
+          return `<div class="vazio"><p style="color:var(--muted)">Faça login para acessar seu perfil e suas chaves.</p><a class="btn" href="#login">Ir para login</a></div>`;
+        }
+        const mySales = currentUser.role === 'admin'
+          ? adminSales
+          : adminSales.filter(owns);
+        const localOrders = mySales.map(s => ({
+          id: (s.orderId || 'LOCAL').replace(/^DAYST-/, ''),
+          orderId: s.orderId || 'LOCAL',
+          title: s.prod,
+          date: s.date,
+          price: Number(s.val || 0),
+          method: s.method || 'Pix',
+          orderStatus: s.status === 'Pago' ? 'Concluído' : (s.status === 'Cancelado' ? 'Cancelado' : 'Aguardando pagamento'),
+          key: s.status === 'Cancelado' ? '' : (s.deliveredKey || ''),
+          keyStatus: s.status === 'Cancelado' ? 'expired' : 'waiting',
+          paused: false,
+          expiresText: s.deliveredKey ? 'Entregue manualmente em:' : 'Status do pedido:',
+          expiresValue: s.deliveredKey ? (s.deliveredAt || s.date) : (s.status === 'Pago' ? 'Pagamento confirmado — abra o Chat para receber sua chave' : (s.status === 'Cancelado' ? 'Pedido cancelado' : 'Simule o pagamento ou fale com o Admin no Chat')),
+          hwidResets: s.deliveredKey ? 1 : 0,
+          icon: ''
+        }));
+        const isAdminUser = currentUser.role === 'admin';
+        const allKeys = isAdminUser ? [...localOrders, ...DEMO_CLIENT_KEYS] : [...localOrders];
+        const totalCompras = allKeys.filter(x => !x.isDemo && x.orderStatus !== 'Cancelado').length;
+        const avatarSrc = currentUser.avatar || 'img/mascote.webp';
+        const providerText = currentUser.provider || (currentUser.role === 'admin' ? 'Conta proprietário' : 'Conectado via Discord');
+        const emailText = currentUser.email || (currentUser.role === 'admin' ? 'admin@dayst.local' : 'cliente.demo@discord.local');
+        const sinceText = currentUser.since || 'dez. de 2026';
+
+        const statusBadge = (k) => {
+          const badges = [];
+          if (k.keyStatus === 'active') badges.push('<span class="kbadge active">✓ Ativo</span>');
+          if (k.keyStatus === 'waiting') badges.push('<span class="kbadge waiting">◷ Aguardando Ativação</span>');
+          if (k.keyStatus === 'expired') badges.push('<span class="kbadge expired">Expirado</span>');
+          if (k.paused) badges.push('<span class="kbadge paused">⏸ Pausado</span>');
+          return badges.join('');
+        };
+
+        const comprasHtml = `
+          ${isAdminUser ? `
+            <div class="client-note" style="border-color:rgba(250,204,21,0.4);background:rgba(250,204,21,0.06);color:#FEF08A">
+              <strong>Visão de teste (Admin):</strong> os cards com contorno amarelo tracejado são <b>modelos de exemplo</b> só para você visualizar os status de chave. Clientes comuns começam com a conta limpa.
+            </div>
+          ` : ''}
+          ${allKeys.length ? `
+          <div class="key-list">
+            ${allKeys.map(k => {
+              const isOpen = !!revealedKeys[k.id];
+              const ordClass = k.orderStatus === 'Concluído' ? 'ok' : (k.orderStatus === 'Cancelado' ? 'cancel' : 'wait');
+              const ordSymbol = k.orderStatus === 'Concluído' ? '✓ ' : (k.orderStatus === 'Cancelado' ? '✕ ' : '◷ ');
+              return `
+                <article class="key-card ${k.isDemo ? 'key-card-demo' : ''}">
+                  ${k.isDemo ? '<div class="demo-model-pill">Modelo de exemplo (visível só para você)</div>' : ''}
+                  <div class="key-card-head">
+                    <div style="display:flex;gap:12px;align-items:center;min-width:0">
+                      ${k.icon ? `<img src="${k.icon}" alt="" class="prod-icon" style="width:40px;height:40px">` : ''}
+                      <div style="min-width:0">
+                        <h3 class="key-card-title">${esc(k.title)}</h3>
+                        <div class="key-card-sub">${k.date} • ${brl(k.price)} • ${k.method}</div>
+                      </div>
+                    </div>
+                    <span class="order-status ${ordClass}">${ordSymbol}${k.orderStatus}</span>
+                  </div>
+                  ${k.key ? `
+                    <div class="key-field-label">Sua Serial Key</div>
+                    <div class="key-box-row">
+                      <div class="key-code-box" title="${isOpen ? esc(k.key) : 'Chave oculta'}">${esc(isOpen ? k.key : maskKey(k.key))}</div>
+                      <button type="button" class="key-icon-btn" title="${isOpen ? 'Ocultar chave' : 'Mostrar chave'}" onclick="toggleKeyReveal('${k.id}')">${isOpen ? '🙈' : '👁'}</button>
+                      <button type="button" class="key-icon-btn" title="Copiar chave" data-key="${esc(k.key)}" onclick="copyClientKey('${k.id}', this.dataset.key, this)">⧉</button>
+                    </div>
+                  ` : `
+                    <div class="key-field-label">Sua Serial Key</div>
+                    <div class="key-code-box" style="color:var(--muted);font-family:inherit">Será liberada após confirmação do pagamento no ticket.</div>
+                  `}
+                  <div class="key-status-panel">
+                    <div class="key-status-top">
+                      <div class="kbadge-row">${statusBadge(k)}</div>
+                      <span class="key-id-tag">ID: ${k.id}</span>
+                    </div>
+                    <div class="key-meta-box">
+                      <span>📅</span>
+                      <span>${k.expiresText} <strong>${k.expiresValue}</strong></span>
+                    </div>
+                    <div class="key-hwid-box">
+                      <span>HWID Resets</span>
+                      <strong>${k.hwidResets} ${k.hwidResets === 1 ? 'disponível' : 'disponíveis'}</strong>
+                    </div>
+                    ${!k.isDemo && k.orderId ? `
+                      <div class="row" style="justify-content:flex-end;margin-top:4px">
+                        ${k.orderStatus === 'Aguardando pagamento' ? `<button type="button" class="btn-added" style="padding:7px 12px;font-size:0.8rem" onclick="simulatePayOrder('${k.orderId}')">Simular pagamento (Demo)</button>` : ''}
+                        <button type="button" class="alt" style="padding:7px 12px;font-size:0.8rem" onclick="openOrderChat('${k.orderId}')">💬 Abrir Chat${(orderChats[k.orderId]||[]).length ? ` (${orderChats[k.orderId].length})` : ''}</button>
+                      </div>
+                    ` : ''}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+          ` : `
+            <div class="vazio" style="margin-top:8px">
+              <p style="color:var(--muted);margin:0 0 12px">Você ainda não tem chaves ou pedidos registrados nesta conta.</p>
+              <a class="btn" href="#produtos">Explorar catálogo</a>
+            </div>
+          `}
+        `;
+
+        const downloadsHtml = `
+          <div class="dl-grid">
+            <div class="dl-card">
+              <h3>AntiAddict</h3>
+              <p>Painel oficial para download do loader, ativação e reset de HWID.</p>
+              <a class="btn alt" href="https://antiaddict.dpdns.org" target="_blank" rel="noopener">Abrir painel AntiAddict →</a>
+            </div>
+            <div class="dl-card">
+              <h3>Unicore</h3>
+              <p>Dashboard oficial da Unicore para gerenciar sua licença e baixar arquivos.</p>
+              <a class="btn alt" href="https://dash.unicore.cloud" target="_blank" rel="noopener">Abrir painel Unicore →</a>
+            </div>
+            <div class="dl-card">
+              <h3>Shika Hub</h3>
+              <p>Portal oficial de downloads, tutoriais e ativação de produtos Shika.</p>
+              <a class="btn alt" href="https://shikahub.org" target="_blank" rel="noopener">Abrir Shika Hub →</a>
+            </div>
+            <div class="dl-card">
+              <h3>Lumen</h3>
+              <p>Painel oficial para download e gerenciamento de chaves Lumen.</p>
+              <a class="btn alt" href="https://lumencloud.space" target="_blank" rel="noopener">Abrir painel Lumen →</a>
+            </div>
+            <div class="dl-card">
+              <h3>Guias de ativação</h3>
+              <p>Passo a passo de instalação e cuidados antes de abrir o jogo.</p>
+              <a class="btn ghost" href="#guias">Ver guias →</a>
+            </div>
+            <div class="dl-card">
+              <h3>Suporte no Discord</h3>
+              <p>Problemas com chave, HWID ou instalação? Fale com a equipe no ticket.</p>
+              <a class="btn" href="${DISCORD}" target="_blank" rel="noopener">Abrir ticket →</a>
+            </div>
+          </div>
+        `;
+
+        return `
+          <div class="client-shell">
+            <div class="client-topbar">
+              <a class="client-back" href="#produtos">← Voltar para a loja</a>
+              <div class="row">
+                ${currentUser.role==='admin' ? '<a class="btn" href="#admin" style="padding:8px 14px;font-size:0.86rem">Gerenciar loja e financeiro</a>' : ''}
+                <button class="ghost" style="padding:8px 14px;font-size:0.86rem" onclick="doLogout()">↪ Sair</button>
+              </div>
+            </div>
+
+            <section class="profile-card">
+              <div class="profile-main">
+                <div class="profile-avatar-col">
+                  <img class="profile-avatar" src="${esc(avatarSrc)}" alt="Foto de perfil">
+                  <input id="avatar-file" type="file" accept="image/*" hidden onchange="onAvatarSelected(event)">
+                  <button type="button" class="avatar-btn" onclick="triggerAvatarUpload()">Alterar foto</button>
+                </div>
+                <div class="profile-info">
+                  <div class="profile-eyebrow">Meu perfil</div>
+                  <h1 class="profile-name">${esc(currentUser.name)}</h1>
+                  <div class="profile-meta">
+                    <span class="discord-dot">D</span>
+                    <span>${esc(providerText)} • ${esc(emailText)}</span>
+                  </div>
+                  <label class="nick-label" for="client-nick">Apelido</label>
+                  <div class="nick-row">
+                    <input id="client-nick" maxlength="24" value="${esc(currentUser.name)}" placeholder="Seu apelido">
+                    <button type="button" class="alt" style="padding:10px 18px" onclick="saveClientNick()">Salvar</button>
+                  </div>
+                  <div class="nick-hint">${nickSavedMsg ? `<span style="color:var(--cyan);font-weight:600">${nickSavedMsg}</span>` : 'Entre 2 e 24 caracteres.'}</div>
+                </div>
+              </div>
+              <div class="profile-kpis">
+                <div class="pkpi">
+                  <div class="pkpi-label">Compras</div>
+                  <div class="pkpi-val">${totalCompras}</div>
+                </div>
+                <div class="pkpi">
+                  <div class="pkpi-label">Cliente desde</div>
+                  <div class="pkpi-val">${esc(sinceText)}</div>
+                </div>
+              </div>
+            </section>
+
+            <div class="client-tabs-bar">
+              <div class="client-tabs">
+                <button type="button" class="ctab ${clientTab==='compras'?'active':''}" onclick="clientTab='compras';render()">🛍 Compras</button>
+                <button type="button" class="ctab ${clientTab==='download'?'active':''}" onclick="clientTab='download';render()">↓ Download</button>
+              </div>
+              <button type="button" class="ghost" style="padding:8px 14px;font-size:0.86rem" onclick="render()">↻ Atualizar</button>
+            </div>
+
+            ${clientTab === 'compras' ? comprasHtml : downloadsHtml}
+          </div>
+        `;
+      },
+
+      admin: () => {
+        if (!currentUser || currentUser.role !== 'admin') {
+          return `<div class="vazio"><p style="color:var(--muted)">Área restrita à conta do administrador.</p><a class="btn" href="#login">Entrar na conta</a></div>`;
+        }
+        const ativos = P.filter(p => p.active !== false).length;
+        const ocultos = P.length - ativos;
+        const paidSales = adminSales.filter(s => s.status === 'Pago');
+        const pendingCount = adminSales.filter(s => s.status !== 'Pago' && s.status !== 'Cancelado').length;
+        const totalRev = paidSales.reduce((a, s) => a + s.val, 0);
+        const totalProfit = paidSales.reduce((a, s) => a + (s.val - (s.cost || 0)), 0);
+        const filtered = P.filter(p => {
+          if (adminFilter === 'ativos' && p.active === false) return false;
+          if (adminFilter === 'ocultos' && p.active !== false) return false;
+          if (adminSearch && !(p.name + ' ' + p.game + ' ' + (p.api_code||'')).toLowerCase().includes(adminSearch.toLowerCase())) return false;
+          return true;
+        });
+
+        const tabProdutos = `
+          <div class="filter-bar">
+            <div class="chip-row">
+              <button class="chip ${adminFilter==='todos'?'active':''}" onclick="adminFilter='todos';render()">Todos (${P.length})</button>
+              <button class="chip ${adminFilter==='ativos'?'active':''}" onclick="adminFilter='ativos';render()">Ativos na loja (${ativos})</button>
+              <button class="chip ${adminFilter==='ocultos'?'active':''}" onclick="adminFilter='ocultos';render()">Desativados (${ocultos})</button>
+            </div>
+            <input id="adm-q" placeholder="Buscar produto, jogo ou código..." value="${esc(adminSearch)}" oninput="adminSearch=this.value;render()" style="min-width:240px">
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Jogo / Código API</th>
+                  <th>Status</th>
+                  <th>Preço inicial</th>
+                  <th>Visibilidade</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map(p => `
+                  <tr class="${p.active===false?'admin-row-off':''}">
+                    <td>
+                      <div class="status-row-left">
+                        ${renderProdIcon(p, 'status-icon')}
+                        <div>
+                          <strong>${p.name}</strong>
+                          <div style="font-size:0.78rem;color:var(--muted)">${p.platform} • ${p.variants.length} planos</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div>${p.game}</div>
+                      <code style="font-size:0.78rem;color:var(--muted)">${p.api_code || '-'}</code>
+                    </td>
+                    <td>${tag(p)}</td>
+                    <td style="font-weight:700;color:var(--cyan)">${brl(minPrice(p))}</td>
+                    <td>
+                      <button class="toggle-btn ${p.active===false?'toggle-off':'toggle-on'}" onclick="toggleProductActive('${p.id}')">
+                        ${p.active===false ? 'Desativado' : 'Ativo'}
+                      </button>
+                    </td>
+                    <td>
+                      <button class="ghost" style="padding:6px 10px;font-size:0.8rem" onclick="removeProductAdmin('${p.id}')">Remover</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        const tabVendas = `
+          <div class="admin-warn" style="border-color:rgba(134,248,252,0.3);background:rgba(134,248,252,0.06);color:#E0F2FE">
+            <strong>Registro automático:</strong> todo pedido gerado pelo cliente no carrinho (<em>Gerar e copiar pedido</em>) aparece aqui sozinho com número <code>#DAYST-XXXX</code>. *(Na Fase 1 sem servidor, fica salvo neste navegador; na Fase 2 com Vercel + Supabase, centraliza vendas de todos os clientes automaticamente.)*
+          </div>
+          ${adminSales.length ? `
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Pedido</th>
+                    <th>Data</th>
+                    <th>Itens</th>
+                    <th>Pagamento</th>
+                    <th>Valor</th>
+                    <th>Status</th>
+                    <th>Ação rápida</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${adminSales.map(s => `
+                    <tr>
+                      <td><code>${s.orderId || 'LOCAL'}</code></td>
+                      <td style="color:var(--muted);white-space:nowrap">${esc(s.date)}</td>
+                      <td>
+                        <div>${esc(s.prod)}</div>
+                        <div style="font-size:0.76rem;color:var(--muted)">Cliente: ${esc(s.buyerName || 'Visitante')} ${s.deliveredKey ? '• <span style="color:var(--green)">Chave enviada</span>' : ''}</div>
+                      </td>
+                      <td><span class="plat-badge">${esc(s.method)}</span></td>
+                      <td style="font-weight:700;color:var(--cyan)">${brl(s.val)}</td>
+                      <td>
+                        <span class="tag ${s.status==='Pago'?'atualizado':(s.status==='Cancelado'?'manutencao':'atualizando')}">${s.status || 'Aguardando'}</span>
+                      </td>
+                      <td style="white-space:nowrap">
+                        <button class="alt" style="padding:5px 10px;font-size:0.78rem;margin-right:4px" onclick="openOrderChat('${s.orderId}')">💬 Chat (${(orderChats[s.orderId]||[]).length})</button>
+                        ${s.status!=='Pago' ? `<button class="toggle-btn toggle-on" onclick="setSaleStatus('${s.orderId}','Pago')">Pago</button>` : ''}
+                        ${s.status!=='Cancelado' ? `<button class="ghost" style="padding:5px 10px;font-size:0.78rem;margin-left:4px" onclick="setSaleStatus('${s.orderId}','Cancelado')">Cancelar</button>` : ''}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="row" style="margin-top:12px;justify-content:flex-end">
+              <button class="ghost" onclick="clearCancelledSales()">Limpar cancelados</button>
+            </div>
+          ` : `
+            <div class="vazio">
+              <p style="color:var(--muted);margin:0">Nenhum pedido registrado ainda. Quando alguém gerar um pedido no carrinho, ele aparecerá aqui automaticamente.</p>
+            </div>
+          `}
+        `;
+
+        const tabFinanceiro = `
+          <div class="guide-grid">
+            <div class="card">
+              <h3>Calculadora de preço (,90)</h3>
+              <p style="margin:0;color:var(--muted);font-size:0.86rem">Preencha os três valores para recalcular.</p>
+              <div class="row" style="margin-top:8px">
+                <label style="font-size:0.82rem;color:var(--muted)">Dólar R$<br><input id="adm-usd" type="number" step="0.01" value="${adminCfg.usd}" style="width:100px"></label>
+                <label style="font-size:0.82rem;color:var(--muted)">Markup %<br><input id="adm-markup" type="number" step="1" value="${adminCfg.markup}" style="width:90px"></label>
+                <label style="font-size:0.82rem;color:var(--muted)">Taxa mín. R$<br><input id="adm-min" type="number" step="1" value="${adminCfg.minFee}" style="width:100px"></label>
+              </div>
+              <button class="alt" onclick="recalcPricesFromCosts()" style="margin-top:8px">Recalcular pelos custos da API</button>
+            </div>
+            <div class="card">
+              <h3>Importar JSON de <code>GET /v1/reseller/products</code></h3>
+              <p style="margin:0;color:var(--muted);font-size:0.86rem">Cole o retorno JSON da API da Schvis para atualizar estoque e custos em dólar localmente (não exporta custos nem chaves).</p>
+              <textarea id="adm-json" placeholder='{"success":true,"products":{"unicore":[{"id":1,"name":"1 DIA","price":3.25,"stock":10}]}}' style="height:105px"></textarea>
+              <div><button class="alt" onclick="importApiJson()">Importar estoque e custos</button></div>
+            </div>
+          </div>
+        `;
+
+        return `
+          <div class="admin-shell">
+            <div class="section-head" style="margin-top:0">
+              <div>
+                <h1 class="page-title">Painel Administrativo</h1>
+                <p class="page-sub">Catálogo completo (${P.length} produtos), vendas automáticas e controle financeiro.</p>
+              </div>
+              <div class="row">
+                <a class="btn ghost" href="#painel">← Minha conta</a>
+                <button onclick="exportProdutosJs()">Baixar produtos.js limpo</button>
+              </div>
+            </div>
+            <div class="admin-warn">
+              <strong>Segurança (Fase 1):</strong> Nunca coloque sua <code>X-API-Key</code> da Schvis no código público do GitHub Pages. Alterações ficam salvas neste navegador até você clicar em <b>Baixar produtos.js limpo</b> e subir no GitHub.
+            </div>
+            <div class="admin-kpis">
+              <div class="kpi-card"><div class="kpi-label">Ativos na vitrine</div><div class="kpi-val">${ativos}</div></div>
+              <div class="kpi-card"><div class="kpi-label">Desativados (API)</div><div class="kpi-val" style="color:var(--gray)">${ocultos}</div></div>
+              <div class="kpi-card"><div class="kpi-label">Receita paga</div><div class="kpi-val">${brl(totalRev)}</div></div>
+              <div class="kpi-card"><div class="kpi-label">Pedidos pendentes</div><div class="kpi-val" style="color:var(--yellow)">${pendingCount}</div></div>
+            </div>
+            <div class="admin-tabs">
+              <button class="admin-tab ${adminTab==='produtos'?'active':''}" onclick="adminTab='produtos';render()">Produtos (${P.length})</button>
+              <button class="admin-tab ${adminTab==='vendas'?'active':''}" onclick="adminTab='vendas';render()">Vendas (${adminSales.length})</button>
+              <button class="admin-tab ${adminTab==='financeiro'?'active':''}" onclick="adminTab='financeiro';render()">Financeiro & API</button>
+            </div>
+            ${adminTab==='produtos' ? tabProdutos : (adminTab==='vendas' ? tabVendas : tabFinanceiro)}
+          </div>
+        `;
+      },
+
+      chat: () => {
+        const _oid = activeChatOrderId || adminSales.find(owns)?.orderId || '';
+        if (_oid) { setTimeout(() => { location.replace('chat.html?pedido=' + encodeURIComponent(_oid)); }, 0); }
+        return `<div class="client-shell"><div class="vazio"><p style="color:var(--muted)">Abrindo página de chat...</p><a class="btn" href="chat.html${_oid ? '?pedido=' + encodeURIComponent(_oid) : ''}">Abrir Chat agora →</a></div></div>`;
+      },
+      termos: () => legal(
+        'Termos de Uso',
+        'Condições gerais de compra e uso dos produtos digitais da Dayst Community.',
+        [
+          ['1. Licença e restrições de uso', 'Ao adquirir um produto, você recebe uma licença não exclusiva, intransferível e vinculada ao limite de dispositivos informado na descrição (em regra, 1 dispositivo), destinada apenas ao uso privado. Não é permitido revender, redistribuir, compartilhar ou modificar o produto sem autorização.'],
+          ['2. Compatibilidade e plataforma', 'É responsabilidade do cliente conferir a plataforma correta (PC, Mobile ou iOS) e os requisitos do sistema antes de concluir a compra. A Dayst Community atua como revendedora parceira e não se responsabiliza por eventual descontinuação do software pelos desenvolvedores originais.'],
+          ['3. Entrega e suporte inicial', 'Nossa entrega compreende a chave (key) correspondente ao plano escolhido, acesso ao guia de instalação/ativação e suporte inicial pelo nosso Discord.'],
+          ['4. Riscos e responsabilidade da conta', 'Programas de terceiros podem violar os termos de serviço dos jogos e acarretar penalidades, incluindo suspensão ou banimento da conta. O comprador reconhece e assume integralmente esses riscos, sendo responsável pela segurança e pelo uso de sua própria conta.'],
+          ['5. Isenção de responsabilidade', 'A Dayst Community não se responsabiliza por suspensões, perda de progresso, dados ou quaisquer penalidades aplicadas pelos desenvolvedores ou publicadores dos jogos.']
+        ]
+      ),
+      privacidade: () => legal(
+        'Política de Privacidade',
+        'Como seus dados são tratados nesta fase da loja Dayst Community.',
+        [
+          ['1. Dados no site (Fase 1)', 'Nesta versão inicial, o site não envia dados a um servidor próprio. Cadastro fictício, senha de teste, pedidos, chat, foto e carrinho ficam salvos apenas no seu navegador (localStorage). Não use senhas reais.'],
+          ['2. Pedidos e atendimento', 'Quando você clica em gerar pedido, o resumo aparece no chat da demonstração, e você pode copiá-lo para enviar no ticket oficial do Discord da Dayst Community. Qualquer comprovante ou contato é tratado diretamente no atendimento.'],
+          ['3. Atualização de status', 'A página de Status consulta a API pública de status dos produtos apenas para exibir se cada ferramenta está atualizada ou em manutenção, sem enviar dados pessoais do visitante.']
+        ]
+      ),
+      reembolso: () => legal(
+        'Política de Reembolso e Substituição',
+        'Entenda como funcionam análise de problemas, trocas e cancelamentos.',
+        [
+          ['1. Problemas com a chave (key)', 'Caso ocorra algum problema comprovado com a chave entregue (por exemplo, chave inválida na entrega), abra um ticket no nosso Discord com o comprovante do pedido para que nossa equipe avalie a substituição ou o reembolso.'],
+          ['2. Chaves já ativadas', 'Como se trata de produto digital baseado em ativação, após a ativação a chave não pode ser recuperada, cancelada ou reutilizada. Por esse motivo, não realizamos reembolso por arrependimento ou troca após a ativação da chave.'],
+          ['3. Chaves ainda não ativadas', 'Se a compra foi realizada e a chave ainda não foi ativada, você pode abrir um ticket no Discord explicando a situação — cada caso será analisado individualmente pelo responsável da loja.'],
+          ['4. Incompatibilidade ou uso incorreto', 'Antes de comprar, verifique sempre a plataforma (PC, Mobile ou iOS) e as instruções nos Guias. Em caso de dúvida na ativação, fale com o suporte no Discord antes de tentar resgatar a chave.'],
+          ['5. Direitos legais', 'Esta política é aplicada sem prejuízo dos direitos obrigatórios previstos na legislação brasileira aplicável ao consumidor.']
+        ]
+      )
+    };
+
+    let lastRoute = '';
+    function render() {
+      reload(); cleanCart();
+      const route = location.hash.slice(1) || 'inicio';
+      const a = document.activeElement, id = a?.id, pos = a?.selectionStart;
+      const typed = route === lastRoute ? [...app.querySelectorAll('input[id],select[id]:not([type=file]),textarea[id]')].filter(e => e.type !== 'file').map(e => [e.id, e.value]) : [];
+      app.innerHTML = (V[route] || V.inicio)();
+      typed.forEach(([i, v]) => { const e = document.getElementById(i); if (e && v) e.value = v; });
+      const f = id && app.querySelector('#' + id);
+      if (f) { f.focus(); try { f.setSelectionRange(pos, pos); } catch (e) {} }
+      lastRoute = route;
+      if (route === 'produtos') filtrar();
+      app.querySelectorAll('input[placeholder]').forEach(e => e.setAttribute('aria-label', e.placeholder));
+      app.querySelectorAll('button[title]').forEach(e => e.setAttribute('aria-label', e.title));
+      document.querySelectorAll('#nav a').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + route));
+      save();
+      updateAuthNav();
+    }
+    addEventListener('storage', render);
+    addEventListener('pageshow', e => { if (e.persisted) render(); });
+    $('#dlg').addEventListener('close', () => document.body.appendChild($('#toast-cart')));
+
+    onhashchange = () => { $('#dlg').close(); render(); scrollTo(0, 0); };
+    render();
+    syncLiveStatus();
+    setInterval(syncLiveStatus, 5 * 60 * 1000);
+  </script>
+</body>
+</html>
