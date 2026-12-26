@@ -114,6 +114,33 @@
       font-size: 0.75rem;
       font-weight: 700;
     }
+    .demo-banner {
+      background: rgba(250, 204, 21, 0.09);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      color: #FEF08A;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .demo-banner strong { color: #FDE047; }
+    .discord-btn {
+      background: #5865F2;
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .discord-btn:hover { filter: brightness(1.08); text-decoration: none; }
     .header-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -158,14 +185,18 @@
       overflow-y: auto;
     }
     .msg {
-      max-width: 82%;
-      padding: 11px 14px;
+      width: fit-content;
+      max-width: 78%;
+      padding: 9px 14px;
       border-radius: 14px;
-      font-size: 0.91rem;
-      line-height: 1.45;
+      font-size: 0.9rem;
+      line-height: 1.4;
       border: 1px solid var(--border);
       word-break: break-word;
+    }
+    .msg-text {
       white-space: pre-line;
+      margin: 0;
     }
     .msg.me {
       align-self: flex-end;
@@ -179,7 +210,9 @@
     }
     .msg.system {
       align-self: center;
-      max-width: 96%;
+      width: fit-content;
+      max-width: 92%;
+      padding: 8px 14px;
       background: rgba(134, 248, 252, 0.06);
       border-color: rgba(134, 248, 252, 0.22);
       color: #CFFAFE;
@@ -189,7 +222,7 @@
     .msg-meta {
       font-size: 0.72rem;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -272,7 +305,8 @@
         <span>Dayst Community</span>
       </a>
       <div class="row">
-        <span class="demo-pill">Modo DEMO local</span>
+        <span class="demo-pill">⚠ Demonstração</span>
+        <a class="discord-btn" href="https://discord.gg/h6DkaZM7zd" target="_blank" rel="noopener">Discord</a>
         <a class="btn ghost" id="back-link" href="index.html#painel">← Voltar</a>
       </div>
     </div>
@@ -436,6 +470,12 @@
       const stCls = order.status === 'Pago' ? 'st-ok' : (order.status === 'Cancelado' ? 'st-cancel' : 'st-wait');
 
       root.innerHTML = `
+        <div class="demo-banner">
+          <div>
+            <strong>⚠ Demonstração:</strong> este chat, o pagamento e as chaves são fictícios e ficam salvos apenas neste navegador. Para comprar de verdade, finalize pelo nosso Discord oficial.
+          </div>
+          <a class="discord-btn" href="https://discord.gg/h6DkaZM7zd" target="_blank" rel="noopener">Abrir no Discord →</a>
+        </div>
         <div class="header-card">
           <div>
             <h1>Chat do Pedido <code>#${esc(order.orderId)}</code></h1>
@@ -459,7 +499,7 @@
                       <span>${esc(m.time || '')}</span>
                     </div>
                   ` : ''}
-                  <div>${esc(m.text)}</div>
+                  <div class="msg-text">${esc(m.text.trim())}</div>
                   ${m.key ? `
                     <div class="key-bubble">
                       <code>${esc(m.key)}</code>
