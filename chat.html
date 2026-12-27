@@ -295,6 +295,7 @@
       .msg { max-width: 92%; }
       .composer { flex-direction: column; }
     }
+    :focus-visible { outline: 2px solid var(--cyan) !important; }
   </style>
 </head>
 <body>
@@ -306,7 +307,6 @@
       </a>
       <div class="row">
         <span class="demo-pill">⚠ Demonstração</span>
-        <a class="discord-btn" href="https://discord.gg/h6DkaZM7zd" target="_blank" rel="noopener">Discord</a>
         <a class="btn ghost" id="back-link" href="index.html#painel">← Voltar</a>
       </div>
     </div>
@@ -335,7 +335,8 @@
       const sales = readJson('dayst_admin_sales', []);
       const chats = readJson('dayst_chats', {});
       const oidParam = params.get('pedido') || '';
-      const order = sales.find(s => s.orderId === oidParam) || (oidParam ? null : sales[0]) || null;
+      const mine = s => user ? user.role === 'admin' || s.buyerEmail === user.email : !s.buyerEmail && s.guest === localStorage.getItem('dayst_guest');
+      const order = sales.filter(mine).find(s => !oidParam || s.orderId === oidParam) || null;
       return { user, sales, chats, oidParam, order };
     }
 
@@ -420,9 +421,10 @@
     function sendKey(orderId) {
       const inp = document.getElementById('adm-key-input');
       const keyVal = (inp?.value || '').trim();
-      if (!keyVal) return;
+      if (!keyVal || keyVal.length > 100) return;
       const { sales, chats } = getState();
       const s = sales.find(x => x.orderId === orderId);
+      if (s?.status === 'Cancelado') return alert('Pedido cancelado: não é possível liberar chave.');
       if (s) {
         s.deliveredKey = keyVal;
         s.status = 'Pago';
@@ -449,7 +451,16 @@
       setTimeout(() => { btn.textContent = old; }, 1400);
     }
 
+    function ticket(id) {
+      navigator.clipboard?.writeText(getState().chats[id]?.find(m => m.from === 'user')?.text || id);
+      window.open('https://discord.gg/h6DkaZM7zd', '_blank', 'noopener');
+    }
     function render() {
+      const typed = ['chat-input', 'adm-key-input'].map(i => [i, document.getElementById(i)?.value, document.activeElement?.id === i]);
+      draw();
+      typed.forEach(([i, v, f]) => { const e = document.getElementById(i); if (e && v) e.value = v; if (e && f) e.focus(); });
+    }
+    function draw() {
       const { user, chats, oidParam, order } = getState();
       const isAdm = user && user.role === 'admin';
       backLink.href = isAdm ? 'index.html#admin' : 'index.html#painel';
@@ -474,7 +485,7 @@
           <div>
             <strong>⚠ Demonstração:</strong> este chat, o pagamento e as chaves são fictícios e ficam salvos apenas neste navegador. Para comprar de verdade, finalize pelo nosso Discord oficial.
           </div>
-          <a class="discord-btn" href="https://discord.gg/h6DkaZM7zd" target="_blank" rel="noopener">Abrir no Discord →</a>
+          <button type="button" class="discord-btn" onclick="ticket('${esc(order.orderId)}')">Copiar resumo e abrir Discord →</button>
         </div>
         <div class="header-card">
           <div>
@@ -503,7 +514,7 @@
                   ${m.key ? `
                     <div class="key-bubble">
                       <code>${esc(m.key)}</code>
-                      <button type="button" class="alt" style="padding:5px 10px;font-size:0.76rem" onclick="copyText('${esc(m.key)}', this)">Copiar</button>
+                      <button type="button" class="alt" style="padding:5px 10px;font-size:0.76rem" data-k="${esc(m.key)}" onclick="copyText(this.dataset.k, this)">Copiar</button>
                     </div>
                   ` : ''}
                 </div>
@@ -511,7 +522,7 @@
             }).join('')}
           </div>
           <form class="composer" onsubmit="sendMessage(event, '${esc(order.orderId)}')">
-            <input id="chat-input" placeholder="${isAdm ? 'Responder cliente...' : 'Escreva sua mensagem para o Admin...'}" autocomplete="off">
+            <input id="chat-input" maxlength="500" placeholder="${isAdm ? 'Responder cliente...' : 'Escreva sua mensagem para o Admin...'}" autocomplete="off">
             <button type="submit">Enviar</button>
           </form>
         </div>
@@ -527,7 +538,7 @@
               </div>
             </div>
             <div class="row">
-              <input id="adm-key-input" placeholder="Cole a chave ou clique em Gerar key demo" value="${esc(order.deliveredKey || '')}">
+              <input id="adm-key-input" maxlength="100" placeholder="Cole a chave ou clique em Gerar key demo" value="${esc(order.deliveredKey || '')}">
               <button type="button" class="btn-green" onclick="sendKey('${esc(order.orderId)}')">Liberar chave no chat</button>
             </div>
             <div class="sub">Ao liberar, a chave aparece aqui no chat e salva automaticamente em <strong>Meu perfil → Compras</strong> do cliente.</div>

@@ -578,23 +578,6 @@
     }
     .page-sub { color: var(--muted); margin: 0 0 22px; }
 
-    .status-group {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .status-group h2 { font-size: 1.25rem; margin-bottom: 12px; }
-    .status-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      border-top: 1px solid var(--border);
-    }
-    .status-item:first-of-type { border-top: 0; }
 
     .guide-grid {
       display: grid;
@@ -1478,7 +1461,6 @@
     }
     :focus-visible { outline: 2px solid var(--cyan) !important; outline-offset: 2px; }
     .admin-row-off { opacity: 0.75; }
-    .status-item, .status-row-left { flex-wrap: wrap; }
     #toast-cart:not(.show) { visibility: hidden; }
     @media (max-width: 560px) { .nav-links { flex-wrap: nowrap; overflow-x: auto; } }
   </style>
@@ -1633,14 +1615,14 @@
         };
         if (matched > 0) render();
       } catch (e) {
-        statusSyncInfo = { ok: false, time: null, matched: 0 };
+        statusSyncInfo = { ...statusSyncInfo, failed: true };
       }
     }
 
     const hasStock = p => p.variants.some(v => v.in_stock);
     const minPrice = p => Math.min(...(hasStock(p) ? p.variants.filter(v => v.in_stock) : p.variants).map(v => v.price_brl));
     const tag = p => {
-      const tip = p.status_note ? ` title="${p.status_note.replace(/"/g, '&quot;')}"` : '';
+      const tip = p.status_note ? ` title="${esc(p.status_note)}"` : '';
       return hasStock(p)
         ? `<span class="tag ${p.status}"${tip}>${ST[p.status]}</span>`
         : `<span class="tag manutencao"${tip}>Fora de estoque</span>`;
@@ -1910,10 +1892,6 @@
       if (c.type === 'percent') return Math.round(subtotal * (c.value / 100) * 100) / 100;
       return Math.min(subtotal, Number(c.value || 0));
     }
-    function finalTotal() {
-      const sub = total();
-      return Math.max(0, Math.round((sub - calcDiscount(sub, appliedCoupon)) * 100) / 100);
-    }
     function applyCoupon() {
       const inp = $('#cup');
       const code = (inp?.value || '').trim().toUpperCase();
@@ -2076,14 +2054,14 @@
       const inp = $('#client-nick');
       if (!inp || !currentUser) return;
       const val = (inp.value || '').trim();
-      if (val.length < 2 || val.length > 24) {
-        nickSavedMsg = 'Use entre 2 e 24 caracteres.';
+      if (!LOGIN_RE.test(val) || loginTaken(val, currentUser.email)) {
+        nickSavedMsg = LOGIN_RE.test(val) ? 'Esse login já está em uso.' : LOGIN_MSG;
         render();
         return;
       }
       currentUser.name = val;
       syncAccount();
-      nickSavedMsg = 'Apelido salvo ✓';
+      nickSavedMsg = 'Login salvo ✓';
       render();
       setTimeout(() => { nickSavedMsg = ''; if (location.hash === '#painel') render(); }, 2200);
     }
@@ -2125,6 +2103,7 @@
       ev.preventDefault();
       const user = ($('#login-user').value || '').trim();
       const pass = ($('#login-pass').value || '').trim();
+      if (user.length > 254 || pass.length > 64) return;
       const err = $('#login-err');
       if (user === 'Admin' && pass === 'admin') {
         currentUser = {
@@ -2150,6 +2129,7 @@
           since: acc.since,
           avatar: acc.avatar || 'img/mascote.webp'
         };
+        claimGuestOrders();
         localStorage.setItem('dayst_user', JSON.stringify(currentUser));
         location.hash = 'painel';
         render();
@@ -2159,17 +2139,25 @@
       }
     }
 
+    const LOGIN_RE = /^[A-Za-z0-9._-]{8,24}$/;
+    const PASS_RE = /^(?=.*\p{Lu})(?=.*\p{N})(?=.*[^\p{L}\p{N}\s]).{8,64}$/u;
+    const EMAIL_RE = /^(?=.{6,254}$)[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
+    const LOGIN_MSG = 'Login: 8 a 24 caracteres, só letras sem acento, números, ponto (.), traço (-) ou underline (_).';
+    const PASS_MSG = 'Senha: de 8 a 64 caracteres, com 1 letra maiúscula, 1 número e 1 símbolo.';
+    const loginTaken = (n, email) => demoAccounts.some(a => a.email !== email && a.name.toLowerCase() === n.toLowerCase());
+    function claimGuestOrders() {
+      adminSales.forEach(s => { if (!s.buyerEmail && s.guest === guest) { s.buyerEmail = currentUser.email; s.buyerName = currentUser.name; } });
+      saveSales();
+    }
+
     function doRegisterDemo(ev) {
       ev.preventDefault();
       const name = ($('#reg-name').value || '').trim();
       const email = ($('#reg-email').value || '').trim().toLowerCase();
       const pass = ($('#reg-pass').value || '').trim();
       const err = $('#reg-err');
-      if (name.length < 2 || !email.includes('@') || pass.length < 3) {
-        err.hidden = false;
-        err.textContent = 'Preencha apelido (mín. 2), e-mail válido e senha fictícia (mín. 3).';
-        return;
-      }
+      const bad = !LOGIN_RE.test(name) ? LOGIN_MSG : loginTaken(name) ? 'Esse login já está em uso.' : !EMAIL_RE.test(email) ? 'Informe um e-mail fictício válido.' : !PASS_RE.test(pass) ? PASS_MSG : '';
+      if (bad) { err.hidden = false; err.textContent = bad; return; }
       if (demoAccounts.some(a => a.email === email)) {
         err.hidden = false;
         err.textContent = 'Esse e-mail já foi cadastrado nesta DEMO. Use o login à esquerda.';
@@ -2180,6 +2168,7 @@
       demoAccounts.push(acc);
       saveDemoAccounts();
       currentUser = { name, role: 'user', email, provider: 'Conta DEMO local', since, avatar: 'img/mascote.webp' };
+      claimGuestOrders();
       localStorage.setItem('dayst_user', JSON.stringify(currentUser));
       location.hash = 'painel';
       render();
@@ -2515,14 +2504,16 @@
 
       status: () => {
         const vp = visibleProducts();
+        const stKey = p => hasStock(p) ? p.status : 'estoque';
         const cnt = {
+          estoque: vp.filter(p => !hasStock(p)).length,
           todos: vp.length,
-          atualizado: vp.filter(p => p.status === 'atualizado').length,
-          atualizando: vp.filter(p => p.status === 'atualizando').length,
-          risco: vp.filter(p => p.status === 'risco').length,
-          manutencao: vp.filter(p => p.status === 'manutencao').length
+          atualizado: vp.filter(p => stKey(p) === 'atualizado').length,
+          atualizando: vp.filter(p => stKey(p) === 'atualizando').length,
+          risco: vp.filter(p => stKey(p) === 'risco').length,
+          manutencao: vp.filter(p => stKey(p) === 'manutencao').length
         };
-        const matchesFilter = p => statusFilter === 'todos' || p.status === statusFilter;
+        const matchesFilter = p => statusFilter === 'todos' || stKey(p) === statusFilter;
         const groups = G.map(g => ({
           game: g,
           items: vp.filter(p => p.game_slug === g.slug && matchesFilter(p))
@@ -2532,7 +2523,9 @@
           <div class="status-top-bar">
             <div>
               <h1 class="page-title" style="margin-bottom:4px">Status dos produtos</h1>
-              <p class="page-sub" style="margin:0">${statusSyncInfo.ok
+              <p class="page-sub" style="margin:0">${statusSyncInfo.failed
+                ? (statusSyncInfo.ok ? `Falha ao atualizar. Mostrando os dados das ${statusSyncInfo.time}.` : `API indisponível. Status salvo em ${DADOS.meta.updated_at.split('-').reverse().join('/')}.`)
+                : statusSyncInfo.ok
                 ? `<span class="tag" style="margin-right:6px">Ao vivo</span> Sincronizado às ${statusSyncInfo.time} (${statusSyncInfo.matched} produtos via API)`
                 : `Status salvo em ${DADOS.meta.updated_at.split('-').reverse().join('/')} (aguardando API...)`}</p>
             </div>
@@ -2548,11 +2541,7 @@
           </div>
 
           <div class="status-summary-bar">
-            <button type="button" class="st-filter-pill ${statusFilter==='todos'?'active':''}" onclick="statusFilter='todos';render()">Todos <span class="st-count">${cnt.todos}</span></button>
-            <button type="button" class="st-filter-pill ${statusFilter==='atualizado'?'active':''}" onclick="statusFilter='atualizado';render()">Atualizado <span class="st-count">${cnt.atualizado}</span></button>
-            <button type="button" class="st-filter-pill ${statusFilter==='atualizando'?'active':''}" onclick="statusFilter='atualizando';render()">Atualizando <span class="st-count">${cnt.atualizando}</span></button>
-            <button type="button" class="st-filter-pill ${statusFilter==='risco'?'active':''}" onclick="statusFilter='risco';render()">Risco <span class="st-count">${cnt.risco}</span></button>
-            ${cnt.manutencao ? `<button type="button" class="st-filter-pill ${statusFilter==='manutencao'?'active':''}" onclick="statusFilter='manutencao';render()">Manutenção <span class="st-count">${cnt.manutencao}</span></button>` : ''}
+            ${Object.entries({ todos: 'Todos', atualizado: 'Atualizado', atualizando: 'Atualizando', risco: 'Risco', manutencao: 'Manutenção', estoque: 'Sem estoque' }).map(([k, t]) => `<button type="button" class="st-filter-pill ${statusFilter === k ? 'active' : ''}" aria-pressed="${statusFilter === k}" onclick="statusFilter='${k}';render()">${t} <span class="st-count">${cnt[k]}</span></button>`).join('')}
           </div>
 
           ${groups.length ? `
@@ -2571,11 +2560,11 @@
                       const rawNote = String(p.status_note || '').trim();
                       const cleanNote = rawNote.split(' — ').filter((v, i, a) => v && a.indexOf(v) === i).join(' — ');
                       const subParts = [p.platform];
-                      if (!inStockAny) subParts.push('Sem estoque');
-                      else if (statusSyncInfo.ok && !p.live) subParts.push('Manual');
+                      subParts.push(stLabel);
+                      if (statusSyncInfo.ok && !p.live) subParts.push('Manual');
                       const tip = `${p.name} • ${stLabel}${cleanNote && p.status !== 'atualizado' ? ' (' + cleanNote + ')' : ''} — Clique para ver planos`;
                       return `
-                        <button type="button" class="status-tile" onclick="abrir('${p.id}')" title="${tip}">
+                        <button type="button" class="status-tile" onclick="abrir('${p.id}')" title="${esc(tip)}">
                           <div class="status-tile-left">
                             ${renderProdIcon(p, 'status-icon')}
                             <div style="min-width:0">
@@ -2695,7 +2684,7 @@
               </div>
             </div>
             <div class="row" style="margin-top:12px">
-              <input id="cup" placeholder="Cupom de desconto (opcional)" value="${appliedCoupon}" style="flex:1;min-width:200px">
+              <input id="cup" maxlength="20" placeholder="Cupom de desconto (opcional)" value="${appliedCoupon}" style="flex:1;min-width:200px">
               <button type="button" class="alt" onclick="applyCoupon()">Aplicar cupom</button>
               ${appliedCoupon ? `<button type="button" class="ghost" style="padding:10px 12px" onclick="clearCoupon()">Remover</button>` : ''}
             </div>
@@ -2719,8 +2708,8 @@
         <div class="guide-grid" style="max-width:920px;margin-top:8px">
           <form class="card" onsubmit="doDemoLogin(event)">
             <h3>Entrar na conta</h3>
-            <input id="login-user" placeholder="Usuário ou e-mail" autocomplete="username" required>
-            <input id="login-pass" type="password" placeholder="Senha" autocomplete="current-password" required>
+            <input id="login-user" maxlength="254" placeholder="Login ou e-mail" autocomplete="username" required>
+            <input id="login-pass" maxlength="64" type="password" placeholder="Senha" autocomplete="current-password" required>
             <p id="login-err" hidden style="margin:0;color:var(--orange);font-size:0.84rem"></p>
             <button type="submit">Entrar</button>
             <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:6px">
@@ -2729,9 +2718,11 @@
           </form>
           <form class="card" onsubmit="doRegisterDemo(event)">
             <h3>Criar conta de cliente (Demo)</h3>
-            <input id="reg-name" placeholder="Seu apelido (ex: JoaoPlayer)" maxlength="24" required>
-            <input id="reg-email" type="email" placeholder="seu@email.com (fictício)" required>
-            <input id="reg-pass" type="password" placeholder="Crie uma senha fictícia" required>
+            <input id="reg-name" placeholder="Login (ex: Joao.Player)" maxlength="24" autocomplete="off" required>
+            <small style="color:var(--muted)">8 a 24 caracteres: letras sem acento, números, ponto (.), traço (-) ou underline (_).</small>
+            <input id="reg-email" maxlength="254" type="email" placeholder="seu@email.com (fictício)" required>
+            <input id="reg-pass" minlength="8" maxlength="64" type="password" placeholder="Crie uma senha fictícia" autocomplete="new-password" required>
+            <small style="color:var(--muted)">De 8 a 64 caracteres, com 1 letra maiúscula, 1 número e 1 símbolo (ex: ! @ # $).</small>
             <p id="reg-err" hidden style="margin:0;color:var(--orange);font-size:0.84rem"></p>
             <button type="submit" class="alt">Cadastrar e entrar</button>
           </form>
@@ -2905,12 +2896,12 @@
                     <span class="discord-dot">D</span>
                     <span>${esc(providerText)} • ${esc(emailText)}</span>
                   </div>
-                  <label class="nick-label" for="client-nick">Apelido</label>
+                  <label class="nick-label" for="client-nick">Login (apelido)</label>
                   <div class="nick-row">
                     <input id="client-nick" maxlength="24" value="${esc(currentUser.name)}" placeholder="Seu apelido">
                     <button type="button" class="alt" style="padding:10px 18px" onclick="saveClientNick()">Salvar</button>
                   </div>
-                  <div class="nick-hint">${nickSavedMsg ? `<span style="color:var(--cyan);font-weight:600">${nickSavedMsg}</span>` : 'Entre 2 e 24 caracteres.'}</div>
+                  <div class="nick-hint">${nickSavedMsg ? `<span style="color:var(--cyan);font-weight:600">${nickSavedMsg}</span>` : '8 a 24 caracteres: letras, números, . - _'}</div>
                 </div>
               </div>
               <div class="profile-kpis">
@@ -2962,7 +2953,7 @@
               <button class="chip ${adminFilter==='ativos'?'active':''}" onclick="adminFilter='ativos';render()">Ativos na loja (${ativos})</button>
               <button class="chip ${adminFilter==='ocultos'?'active':''}" onclick="adminFilter='ocultos';render()">Desativados (${ocultos})</button>
             </div>
-            <input id="adm-q" placeholder="Buscar produto, jogo ou código..." value="${esc(adminSearch)}" oninput="adminSearch=this.value;render()" style="min-width:240px">
+            <input id="adm-q" maxlength="60" placeholder="Buscar produto, jogo ou código..." value="${esc(adminSearch)}" oninput="adminSearch=this.value;render()" style="min-width:240px">
           </div>
           <div class="admin-table-wrap">
             <table class="admin-table">
@@ -3169,7 +3160,7 @@
       save();
       updateAuthNav();
     }
-    addEventListener('storage', render);
+    addEventListener('storage', e => e.key === 'dayst_catalog_v2' ? location.reload() : render());
     addEventListener('pageshow', e => { if (e.persisted) render(); });
     $('#dlg').addEventListener('close', () => document.body.appendChild($('#toast-cart')));
 
